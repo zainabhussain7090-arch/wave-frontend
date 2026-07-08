@@ -6,6 +6,7 @@ function App() {
     path="/reports"
     element={
         <DashboardLayout>
+            {/* Test comments */}
             <Reports />
         </DashboardLayout>
     }
