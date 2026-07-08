@@ -1,0 +1,550 @@
+import { useEffect, useState } from "react";
+import {
+    Box,
+    Typography,
+    Button,
+    TextField,
+    IconButton,
+    Chip,
+    Snackbar,
+    Alert,
+    Dialog,
+    DialogTitle,
+    DialogContent,
+    DialogContentText,
+    DialogActions,
+    CircularProgress
+} from "@mui/material";
+import { getAdmins } from "../../services/adminService";
+import AddAdminDialog from "./AddAdminDialog";
+import { createAdmin } from "../../services/adminService";
+import { DataGrid } from "@mui/x-data-grid";
+
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import EditIcon from "@mui/icons-material/Edit";
+import DeleteIcon from "@mui/icons-material/Delete";
+
+import {
+    getUsers,
+    updateUser,
+    deleteUser
+} from "../../services/userService";
+
+import EditUserDialog from "../../components/UserManagement/EditUserDialog";
+import ViewUserDialog from "../../components/UserManagement/ViewUserDialog";
+function AdminManagement() {
+const [users, setUsers] = useState([]);
+const [filteredUsers, setFilteredUsers] = useState([]);
+
+const [loading, setLoading] = useState(true);
+
+const [search, setSearch] = useState("");
+
+const [selectedUser, setSelectedUser] = useState(null);
+
+const [openView, setOpenView] = useState(false);
+const [openEdit, setOpenEdit] = useState(false);
+const [openDelete, setOpenDelete] = useState(false);
+const [openAddAdmin, setOpenAddAdmin] = useState(false);
+
+const [snackbar, setSnackbar] = useState({
+    open: false,
+    severity: "success",
+    message: ""
+});
+const loggedInRole = localStorage.getItem("role");
+const loggedInUserId = Number(localStorage.getItem("userId"));
+const fetchUsers = async () => {
+
+    try {
+
+        setLoading(true);
+
+        const response = await getAdmins();
+
+        setUsers(response.data);
+
+    } catch (error) {
+
+        setSnackbar({
+
+            open: true,
+            severity: "error",
+            message:
+                error.response?.data?.message ||
+                "Failed to fetch admins."
+
+        });
+
+    } finally {
+
+        setLoading(false);
+
+    }
+
+};
+useEffect(() => {
+    fetchUsers();
+}, []);
+useEffect(() => {
+
+    const keyword = search.toLowerCase();
+
+    const filtered = users.filter((user) =>
+        (user.full_name || "")
+            .toLowerCase()
+            .includes(keyword) ||
+        (user.email || "")
+            .toLowerCase()
+            .includes(keyword)
+    );
+
+    setFilteredUsers(filtered);
+
+}, [search, users]);
+const canEdit = (user) => {
+
+    if (loggedInRole === "Super Admin") {
+
+        return user.id !== loggedInUserId;
+
+    }
+
+    return user.id === loggedInUserId;
+
+};
+
+const canDelete = (user) => {
+
+    return (
+        loggedInRole === "Super Admin" &&
+        user.id !== loggedInUserId
+    );
+
+};
+const handleView = (user) => {
+
+    setSelectedUser(user);
+
+    setOpenView(true);
+
+};
+const handleEdit = (user) => {
+
+    if (!canEdit(user)) {
+
+        alert("You cannot edit this account.");
+
+        return;
+
+    }
+
+    setSelectedUser(user);
+
+    setOpenEdit(true);
+
+};
+const handleSave = async (formData) => {
+
+    try {
+
+        await updateUser(selectedUser.id, formData);
+
+        setSnackbar({
+            open: true,
+            severity: "success",
+            message: "Admin updated successfully."
+        });
+
+        setOpenEdit(false);
+
+        fetchUsers();
+
+    } catch (error) {
+
+        setSnackbar({
+            open: true,
+            severity: "error",
+            message:
+                error.response?.data?.message ||
+                "Unable to update admin."
+        });
+
+    }
+
+};
+const handleDelete = (user) => {
+
+    if (!canDelete(user)) {
+
+        alert("You cannot delete this account.");
+
+        return;
+
+    }
+
+    setSelectedUser(user);
+
+    setOpenDelete(true);
+
+};
+const confirmDelete = async () => {
+
+    try {
+
+        await deleteUser(selectedUser.id);
+
+        setSnackbar({
+            open: true,
+            severity: "success",
+            message: "Admin deleted successfully."
+        });
+
+        setOpenDelete(false);
+
+        fetchUsers();
+
+    } catch (error) {
+
+        setSnackbar({
+            open: true,
+            severity: "error",
+            message:
+                error.response?.data?.message ||
+                "Unable to delete admin."
+        });
+
+    }
+
+};
+// =====================
+// DataGrid Columns
+// =====================
+const handleCreateAdmin = async (formData) => {
+
+    try {
+
+        const response = await createAdmin(formData);
+
+        setSnackbar({
+            open: true,
+            severity: "success",
+            message: response.data.message
+        });
+
+        // Refresh the table
+        await fetchUsers();
+
+        // Close dialog AFTER refresh
+        setOpenAddAdmin(false);
+
+    } catch (error) {
+
+        setSnackbar({
+            open: true,
+            severity: "error",
+            message:
+                error.response?.data?.message ||
+                "Unable to create admin."
+        });
+
+    }
+
+};
+const columns = [
+    {
+        field: "id",
+        headerName: "ID",
+        width: 80
+    },
+    {
+        field: "full_name",
+        headerName: "Full Name",
+        flex: 1,
+        minWidth: 180
+    },
+    {
+        field: "email",
+        headerName: "Email",
+        flex: 1,
+        minWidth: 220
+    },
+    {
+        field: "address",
+        headerName: "Address",
+        flex: 1,
+        minWidth: 180,
+        renderCell: (params) => params.value || "-"
+    },
+    {
+        field: "role",
+        headerName: "Role",
+        width: 160,
+        renderCell: (params) => (
+            <Chip
+                label={params.row.role?.role_name || "-"}
+                color={
+                    params.row.role?.role_name === "Super Admin"
+                        ? "error"
+                        : "primary"
+                }
+                size="small"
+            />
+        )
+    },
+    {
+        field: "status",
+        headerName: "Status",
+        width: 150,
+        renderCell: (params) => {
+
+            let color = "default";
+
+            switch (params.value) {
+                case "Active":
+                    color = "success";
+                    break;
+
+                case "Inactive":
+                    color = "warning";
+                    break;
+
+
+                default:
+                    color = "default";
+            }
+
+            return (
+                <Chip
+                    label={params.value || "Unknown"}
+                    color={color}
+                    size="small"
+                />
+            );
+        }
+    },
+    {
+        field: "actions",
+        headerName: "Actions",
+        width: 190,
+        sortable: false,
+        renderCell: (params) => (
+            <>
+
+                <IconButton
+                    color="primary"
+                    onClick={() => handleView(params.row)}
+                >
+                    <VisibilityIcon />
+                </IconButton>
+
+                {canEdit(params.row) && (
+                    <IconButton
+                        color="warning"
+                        onClick={() => handleEdit(params.row)}
+                    >
+                        <EditIcon />
+                    </IconButton>
+                )}
+
+                {canDelete(params.row) && (
+                    <IconButton
+                        color="error"
+                        onClick={() => handleDelete(params.row)}
+                    >
+                        <DeleteIcon />
+                    </IconButton>
+                )}
+
+            </>
+        )
+    }
+];
+return (
+
+    <Box p={3}>
+
+        <Box
+            display="flex"
+            justifyContent="space-between"
+            alignItems="center"
+            mb={3}
+        >
+
+            <Typography
+                variant="h4"
+                fontWeight="bold"
+            >
+                Admin Management
+            </Typography>
+
+            <Button
+                variant="contained"
+                color="success"
+                onClick={() => setOpenAddAdmin(true)}
+            >
+                + Add Admin
+            </Button>
+
+        </Box>
+
+        <Box mb={3}>
+
+            <TextField
+                fullWidth
+                size="small"
+                label="Search Admin"
+                placeholder="Search by name or email..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+            />
+
+        </Box>
+
+        {loading ? (
+
+            <Box
+                display="flex"
+                justifyContent="center"
+                mt={8}
+            >
+                <CircularProgress />
+            </Box>
+
+        ) : (
+
+            <DataGrid
+                rows={filteredUsers}
+                columns={columns}
+                autoHeight
+                disableRowSelectionOnClick
+                pageSizeOptions={[5, 10, 20]}
+                initialState={{
+                    pagination: {
+                        paginationModel: {
+                            pageSize: 10
+                        }
+                    }
+                }}
+                sx={{
+                    borderRadius: 3,
+                    "& .MuiDataGrid-columnHeaders": {
+                        fontWeight: "bold"
+                    }
+                }}
+            />
+
+        )}
+
+        {/* View */}
+
+        <ViewUserDialog
+            open={openView}
+            handleClose={() => setOpenView(false)}
+            user={selectedUser}
+        />
+
+        {/* Edit */}
+
+        <EditUserDialog
+            open={openEdit}
+            handleClose={() => setOpenEdit(false)}
+            user={selectedUser}
+            handleSave={handleSave}
+        />
+
+        {/* Delete */}
+
+        <Dialog
+            open={openDelete}
+            onClose={() => setOpenDelete(false)}
+        >
+
+            <DialogTitle>
+
+                Delete Admin
+
+            </DialogTitle>
+
+            <DialogContent>
+
+                <DialogContentText>
+
+                    Are you sure you want to delete
+
+                    <strong>
+                        {" "}
+                        {selectedUser?.full_name}
+                    </strong>
+
+                    ?
+
+                </DialogContentText>
+
+            </DialogContent>
+
+            <DialogActions>
+
+                <Button
+                    onClick={() => setOpenDelete(false)}
+                >
+                    Cancel
+                </Button>
+
+                <Button
+                    variant="contained"
+                    color="error"
+                    onClick={confirmDelete}
+                >
+                    Delete
+                </Button>
+
+            </DialogActions>
+
+        </Dialog>
+
+        {/* Add Admin */}
+<AddAdminDialog
+    open={openAddAdmin}
+    handleClose={() => setOpenAddAdmin(false)}
+    handleCreate={handleCreateAdmin}
+/>
+        {/* Snackbar */}
+
+        <Snackbar
+            open={snackbar.open}
+            autoHideDuration={3000}
+            anchorOrigin={{
+                vertical: "top",
+                horizontal: "right"
+            }}
+            onClose={() =>
+                setSnackbar({
+                    ...snackbar,
+                    open: false
+                })
+            }
+        >
+
+            <Alert
+                severity={snackbar.severity}
+                variant="filled"
+                onClose={() =>
+                    setSnackbar({
+                        ...snackbar,
+                        open: false
+                    })
+                }
+            >
+
+                {snackbar.message}
+
+            </Alert>
+
+        </Snackbar>
+
+    </Box>
+
+);
+}
+export default AdminManagement;
