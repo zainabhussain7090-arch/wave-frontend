@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 
 import {
     Box,
@@ -18,6 +19,8 @@ import {
     
 
 } from "@mui/material";
+import EditUserDialog from "../../components/UserManagement/EditUserDialog";
+import ViewUserDialog from "../../components/UserManagement/ViewUserDialog";
 
 import { DataGrid } from "@mui/x-data-grid";
 
@@ -32,10 +35,14 @@ import {
     deleteUser,
     bulkDeleteUsers
 } from "../../services/userService";
-import EditUserDialog from "../../components/UserManagement/EditUserDialog";
-import ViewUserDialog from "../../components/UserManagement/ViewUserDialog";
 function UserManagement() {
+const loggedInUser = useSelector(
+    (state) => state.auth.user
+);
 
+const loggedInRole = loggedInUser?.role;
+
+const loggedInUserId = loggedInUser?.id;
     const [users, setUsers] = useState([]);
     const [filteredUsers, setFilteredUsers] = useState([]);
 
@@ -138,11 +145,7 @@ function UserManagement() {
 
 const handleEdit = (user) => {
 
-    const loggedInRole = localStorage.getItem("role");
-
-    const loggedInUserId = Number(localStorage.getItem("userId"));
-
-    // Super Admin cannot edit their own role
+// Super Admin cannot edit their own role
     if (
         loggedInRole === "Super Admin" &&
         user.id === loggedInUserId

@@ -1,4 +1,17 @@
 import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import {
+    setUsers,
+    addUser,
+    updateUserState,
+    deleteUserState
+} from "../../redux/slices/adminSlice";
+import {
+    getUsers,
+    updateUser,
+    deleteUser
+} from "../../services/userService";
+
 import {
     Box,
     Typography,
@@ -24,17 +37,17 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 
-import {
-    getUsers,
-    updateUser,
-    deleteUser
-} from "../../services/userService";
 
 import EditUserDialog from "../../components/UserManagement/EditUserDialog";
 import ViewUserDialog from "../../components/UserManagement/ViewUserDialog";
 function AdminManagement() {
-const [users, setUsers] = useState([]);
+const dispatch = useDispatch();
+
+
+const reduxUsers = useSelector((state) => state.admin.users);
+
 const [filteredUsers, setFilteredUsers] = useState([]);
+
 
 const [loading, setLoading] = useState(true);
 
@@ -52,36 +65,38 @@ const [snackbar, setSnackbar] = useState({
     severity: "success",
     message: ""
 });
-const loggedInRole = localStorage.getItem("role");
-const loggedInUserId = Number(localStorage.getItem("userId"));
+
+const loggedInUser = useSelector(
+    (state) => state.auth.user
+);
+
+const loggedInRole = loggedInUser?.role;
+const loggedInUserId = loggedInUser?.id;
 const fetchUsers = async () => {
-
     try {
-
         setLoading(true);
 
         const response = await getAdmins();
 
-        setUsers(response.data);
+        console.log("API Response:", response);
+        console.log("Response Data:", response.data);
 
+dispatch(setUsers(response.data));
     } catch (error) {
+        console.log("ERROR OBJECT:", error);
+        console.log("ERROR RESPONSE:", error.response);
 
         setSnackbar({
-
             open: true,
             severity: "error",
             message:
                 error.response?.data?.message ||
                 "Failed to fetch admins."
-
         });
 
     } finally {
-
         setLoading(false);
-
     }
-
 };
 useEffect(() => {
     fetchUsers();
@@ -89,8 +104,7 @@ useEffect(() => {
 useEffect(() => {
 
     const keyword = search.toLowerCase();
-
-    const filtered = users.filter((user) =>
+const filtered = reduxUsers.filter((user) =>
         (user.full_name || "")
             .toLowerCase()
             .includes(keyword) ||
@@ -101,7 +115,7 @@ useEffect(() => {
 
     setFilteredUsers(filtered);
 
-}, [search, users]);
+}, [search, reduxUsers]);
 const canEdit = (user) => {
 
     if (loggedInRole === "Super Admin") {
@@ -148,18 +162,17 @@ const handleSave = async (formData) => {
 
     try {
 
-        await updateUser(selectedUser.id, formData);
+const response = await updateUser(selectedUser.id, formData);
 
-        setSnackbar({
-            open: true,
-            severity: "success",
-            message: "Admin updated successfully."
-        });
+dispatch(updateUserState(response.data.data));
 
-        setOpenEdit(false);
+setSnackbar({
+    open: true,
+    severity: "success",
+    message: "Admin updated successfully."
+});
 
-        fetchUsers();
-
+setOpenEdit(false);
     } catch (error) {
 
         setSnackbar({
@@ -192,18 +205,17 @@ const confirmDelete = async () => {
 
     try {
 
-        await deleteUser(selectedUser.id);
+await deleteUser(selectedUser.id);
 
-        setSnackbar({
-            open: true,
-            severity: "success",
-            message: "Admin deleted successfully."
-        });
+dispatch(deleteUserState(selectedUser.id));
 
-        setOpenDelete(false);
+setSnackbar({
+    open: true,
+    severity: "success",
+    message: "Admin deleted successfully."
+});
 
-        fetchUsers();
-
+setOpenDelete(false);
     } catch (error) {
 
         setSnackbar({
@@ -224,20 +236,17 @@ const handleCreateAdmin = async (formData) => {
 
     try {
 
-        const response = await createAdmin(formData);
+const response = await createAdmin(formData);
 
-        setSnackbar({
-            open: true,
-            severity: "success",
-            message: response.data.message
-        });
+dispatch(addUser(response.data.data));
 
-        // Refresh the table
-        await fetchUsers();
+setSnackbar({
+    open: true,
+    severity: "success",
+    message: response.data.message
+});
 
-        // Close dialog AFTER refresh
-        setOpenAddAdmin(false);
-
+setOpenAddAdmin(false);
     } catch (error) {
 
         setSnackbar({
@@ -412,7 +421,6 @@ return (
             </Box>
 
         ) : (
-
             <DataGrid
                 rows={filteredUsers}
                 columns={columns}

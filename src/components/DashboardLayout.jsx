@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 import Footer from "./Footer";
@@ -6,44 +7,53 @@ function DashboardLayout({ children }) {
 
     return (
 
-        <div
-            style={{
+        <Box
+            sx={{
                 display: "flex",
                 minHeight: "100vh",
-                background: "#111"
+                width: "100%",
+                bgcolor: "#0B1120",
+                color: "#F8FAFC",
+                overflow: "hidden",
             }}
         >
 
             <Sidebar />
 
-            <div
-                style={{
-                    marginLeft: "240px",
-                    width: "100%",
-                    display: "flex",
-                    flexDirection: "column",
-                    minHeight: "100vh"
-                }}
-            >
+<Box
+    sx={{
+        flex: 1,
+        ml: {
+            xs: 0,
+            lg: "270px",
+        },
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        bgcolor: "#0B1120",
+        overflow: "hidden",
+    }}
+>
 
-                <Header />
+    <Header />
 
-                <main
-                    style={{
-                        flex: 1,
-                        padding: "30px"
-                    }}
-                >
+    <Box
+        component="main"
+        sx={{
+            flex: 1,
+            px: 4,
+            py: 4,
+            bgcolor: "#0B1120",
+        }}
+    >
+        {children}
+    </Box>
 
-                    {children}
+    <Footer />
 
-                </main>
+</Box>
 
-                <Footer />
-
-            </div>
-
-        </div>
+             </Box>
 
     );
 

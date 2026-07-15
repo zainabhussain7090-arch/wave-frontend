@@ -1,10 +1,14 @@
+import { useSelector } from "react-redux";
+
 import DashboardCards from "./DashboardCards";
 import AdminDashboardMetrics from "./AdminDashboardMetrics";
+
 import {
+    BROWSE,
     DISCOVER_MUSIC,
     PLAYLISTS,
     FAVORITES,
-    UPLOAD_MUSIC,
+
     MY_SONGS,
     ANALYTICS,
     USERS,
@@ -13,107 +17,116 @@ import {
     REPORTED_SONGS,
     ARTISTS,
     ADMINS,
-    PERMISSIONS
+    PERMISSIONS,
 } from "../constants/route_constants";
 
 function RoleContent() {
 
-    const role = localStorage.getItem("role");
+    const role = useSelector((state) => state.auth.user?.role);
 
     const dashboard = {
 
         Listener: [
+                {
+        title: "Browse",
+        description: "Discover albums, artists and trending music.",
+        path: BROWSE,
+    },
+
             {
                 title: "Discover Music",
-                description: "Explore songs and artists.",
-                path: DISCOVER_MUSIC
+                description: "Browse the latest songs, albums and artists.",
+                path: DISCOVER_MUSIC,
             },
             {
                 title: "Playlists",
-                description: "Manage your playlists.",
-                path: PLAYLISTS
+                description: "Create and manage your playlists.",
+                path: PLAYLISTS,
             },
             {
                 title: "Favorites",
-                description: "View your favourite songs.",
-                path: FAVORITES
-            }
+                description: "Access your favourite songs instaantly.",
+                path: FAVORITES,
+            },
         ],
 
         Artist: [
             {
-                title: "Upload Music",
-                description: "Upload new songs.",
-                path: UPLOAD_MUSIC
-            },
-            {
                 title: "My Songs",
-                description: "Manage uploaded songs.",
-                path: MY_SONGS
+                description: "Edit, publish and manage your songs.",
+                path: MY_SONGS,
             },
             {
                 title: "Analytics",
-                description: "View song statistics.",
-                path: ANALYTICS
-            }
+                description: "Track plays and listener engagement.",
+                path: ANALYTICS,
+            },
         ],
-
-        Admin: [
-    {
-        title: "Users",
-        description: "Manage all users.",
-        path: USERS
-    },
-    {
-        title: "Music",
-        description: "Manage music library.",
-        path: MUSIC
-    },
-    {
-        title: "Reports",
-        description: "View reports.",
-        path: REPORTS
-    }
-],
 
         Moderator: [
             {
                 title: "Reported Songs",
-                description: "Review reported songs.",
-                path: REPORTED_SONGS
+                description: "Review songs reported by listeners.",
+                path: REPORTED_SONGS,
             },
             {
                 title: "Artists",
-                description: "Manage artist accounts.",
-                path: ARTISTS
-            }
+                description: "Manage artist profiles and content.",
+                path: ARTISTS,
+            },
         ],
-"Super Admin": [
-    {
-        title: "Users",
-        description: "Manage all users.",
-        path: USERS
-    },
-    {
-        title: "Admin Management",
-        description: "Manage admin accounts.",
-        path: ADMINS
-    },
-    {
-        title: "Permissions",
-        description: "Manage permissions.",
-        path: PERMISSIONS
-    }
-]
+
+        Admin: [
+            {
+                title: "Users",
+                description: "Manage all platform users.",
+                path: USERS,
+            },
+            {
+                title: "Music",
+                description: "Manage albums and songs.",
+                path: MUSIC,
+            },
+            {
+                title: "Reports",
+                description: "Review user reports and moderation requests.",
+                path: REPORTS,
+            },
+        ],
+
+        "Super Admin": [
+            {
+                title: "Users",
+                description: "Manage all users.",
+                path: USERS,
+            },
+            {
+                title: "Admin Management",
+                description: "Create and manage administrator accounts.",
+                path: ADMINS,
+            },
+            {
+                title: "Permissions",
+                description: "Configure roles and permissions.",
+                path: PERMISSIONS,
+            },
+            {
+                title: "Reports",
+                description: "Review platform reports.",
+                path: REPORTS,
+            },
+        ],
     };
 
-if (role === "Admin" || role === "Super Admin") {
+    if (role === "Admin" || role === "Super Admin") {
+        return <AdminDashboardMetrics />;
+    }
 
-    return <AdminDashboardMetrics />;
-
-}
-
-return <DashboardCards cards={dashboard[role] || []} />;
+    return (
+        <DashboardCards
+            cards={dashboard[role] || []}
+        />
+    );
 }
 
 export default RoleContent;
