@@ -348,7 +348,10 @@ const filteredSongs = useMemo(() => {
                 onChange={(e) =>
                     setSearch(e.target.value)
                 }
-                sx={{ mb: 4 }}
+sx={{
+    mb: 4,
+    borderRadius: 3,
+}}
                 InputProps={{
                     startAdornment: (
                         <InputAdornment position="start">
@@ -374,8 +377,17 @@ const filteredSongs = useMemo(() => {
 
                             <Card
                                 sx={{
-                                    borderRadius: 3,
-                                    boxShadow: 3,
+borderRadius: 5,
+boxShadow: 0,
+border: "1px solid",
+borderColor: "divider",
+transition: ".25s",
+
+"&:hover": {
+    transform: "translateY(-6px)",
+    borderColor: "primary.main",
+    boxShadow: 8,
+},
                                     height: "100%",
                                 }}
                             >
@@ -390,23 +402,26 @@ const filteredSongs = useMemo(() => {
 
     {/* Cover */}
 
-    {song.cover_image ? (
+{song.cover_image || song.album?.cover_image ? (
 
-        <CardMedia
-            component="img"
-            image={`http://localhost:5000/${song.cover_image}`}
-            alt={song.title}
-            sx={{
-                height: 220,
-                objectFit: "cover",
-            }}
-        />
-
+    <CardMedia
+        component="img"
+        image={
+            song.cover_image
+                ? `http://localhost:5000/${song.cover_image}`
+                : `http://localhost:5000/${song.album.cover_image}`
+        }
+        alt={song.title}
+        sx={{
+            height: 260,
+            objectFit: "cover",
+        }}
+    />
     ) : (
 
         <Box
             sx={{
-                height: 220,
+                height: 260,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -431,17 +446,19 @@ const filteredSongs = useMemo(() => {
     )}
 
     <Box p={2.5}>
-
-        <Typography
-            variant="h6"
-            fontWeight={700}
-            noWrap
-        >
+<Typography
+    variant="h6"
+    fontWeight={700}
+    noWrap
+    sx={{
+        mb: 0.5,
+    }}
+>
             {song.title}
         </Typography>
-
-        <Typography
-            color="primary"
+<Typography
+    variant="body2"
+    color="primary"
             fontWeight={600}
             sx={{
                 cursor: "pointer",
@@ -481,7 +498,7 @@ const filteredSongs = useMemo(() => {
         <Typography
             color="text.secondary"
             sx={{
-                minHeight: 50,
+                minHeight: 60,
                 mb: 2,
             }}
         >
@@ -491,12 +508,12 @@ const filteredSongs = useMemo(() => {
 
         {/* Spotify Stats */}
 
-        <Stack
-            direction="row"
-            justifyContent="space-between"
-            mb={2}
-        >
-
+<Stack
+    direction="row"
+    justifyContent="space-between"
+    alignItems="center"
+    mb={2}
+>
             <Stack
                 direction="row"
                 spacing={1}
@@ -546,17 +563,17 @@ const filteredSongs = useMemo(() => {
 
         </Stack>
 
-        <Divider sx={{ mb: 2 }} />
-
+<Divider sx={{ my: 2 }} />
         <audio
             controls
             preload="none"
             onPlay={() =>
                 handlePlay(song.id)
             }
-            style={{
-                width: "100%",
-            }}
+style={{
+    width: "100%",
+    height: 38,
+}}
         >
             <source
                 src={`http://localhost:5000/${song.audio_path}`}
@@ -564,25 +581,29 @@ const filteredSongs = useMemo(() => {
             />
         </audio>
 
-        <Stack
-            direction="row"
-            justifyContent="space-between"
-            mt={2}
-        >
+<Stack
+    direction="row"
+    justifyContent="space-evenly"
+    alignItems="center"
+    mt={2}
+>
+<IconButton
+    color={
+        favorites.includes(song.id)
+            ? "error"
+            : "default"
+    }
+    onClick={() =>
+        toggleFavorite(song.id)
+    }
+    sx={{
+        bgcolor: "background.default",
 
-            <Tooltip title="Like Song">
-
-                <IconButton
-                    color={
-                        favorites.includes(song.id)
-                            ? "error"
-                            : "default"
-                    }
-                    onClick={() =>
-                        toggleFavorite(song.id)
-                    }
-                >
-
+        "&:hover": {
+            bgcolor: "action.hover",
+        },
+    }}
+>
                     {favorites.includes(song.id) ? (
                         <FavoriteRoundedIcon />
                     ) : (
@@ -591,17 +612,23 @@ const filteredSongs = useMemo(() => {
 
                 </IconButton>
 
-            </Tooltip>
+            
 
             <Tooltip title="Add to Playlist">
 
-                <IconButton
-                    color="primary"
-                    onClick={() =>
-                        addToPlaylist(song)
-                    }
-                >
+<IconButton
+    color="primary"
+    onClick={() =>
+        addToPlaylist(song)
+    }
+    sx={{
+        bgcolor: "background.default",
 
+        "&:hover": {
+            bgcolor: "action.hover",
+        },
+    }}
+>
                     <PlaylistAddRoundedIcon />
 
                 </IconButton>
@@ -610,13 +637,19 @@ const filteredSongs = useMemo(() => {
 
             <Tooltip title="Report Song">
 
-                <IconButton
-                    color="warning"
-                    onClick={() =>
-                        reportSong(song)
-                    }
-                >
+<IconButton
+    color="warning"
+    onClick={() =>
+        reportSong(song)
+    }
+    sx={{
+        bgcolor: "background.default",
 
+        "&:hover": {
+            bgcolor: "action.hover",
+        },
+    }}
+>
                     <FlagRoundedIcon />
 
                 </IconButton>

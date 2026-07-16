@@ -27,11 +27,19 @@ html {
 body {
     font-family: Inter, "Segoe UI", sans-serif;
     background: #0b1120;
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
     color: #f8fafc;
     overflow-x: hidden;
     overflow-y: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ensure the root element always fills the viewport and uses the same background */
+#root {
+    background: #0b1120;
+    min-height: 100vh;
 }
 
 a {

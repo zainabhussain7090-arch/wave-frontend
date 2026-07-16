@@ -146,6 +146,9 @@ const handleDeletePlaylist = async (
 
                 <TextField
                     fullWidth
+                    sx={{
+    borderRadius: 3,
+}}
                     placeholder="Search playlists..."
                     value={search}
                     onChange={(e) =>
@@ -217,25 +220,41 @@ const handleDeletePlaylist = async (
     onClick={() =>
         navigate(`/playlists/${playlist.id}`)
     }
-    sx={{
-        cursor: "pointer",
-        borderRadius: 3,
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        transition: ".2s",
-        "&:hover": {
-            transform: "translateY(-4px)",
-            boxShadow: 6,
-        },
-    }}
+sx={{
+    cursor: "pointer",
+    borderRadius: 5,
+    height: "100%",
+    display: "flex",
+    flexDirection: "column",
+    border: "1px solid",
+    borderColor: "divider",
+    boxShadow: 0,
+    transition: ".25s",
+
+    "&:hover": {
+        transform: "translateY(-6px)",
+        borderColor: "primary.main",
+        boxShadow: 8,
+    },
+}}
 >
                                 <CardContent
                                     sx={{
                                         flexGrow: 1,
                                     }}
                                 >
-
+<Box
+    display="flex"
+    justifyContent="center"
+    mb={2}
+>
+    <PlaylistPlayRoundedIcon
+        color="primary"
+        sx={{
+            fontSize: 60,
+        }}
+    />
+</Box>
                                     <Typography
                                         variant="h6"
                                         fontWeight={700}
@@ -244,12 +263,12 @@ const handleDeletePlaylist = async (
                                         {playlist.name}
                                     </Typography>
 
-                                    <Chip
-                                        color="primary"
-                                        size="small"
-                                        label={`${playlist.songs} Songs`}
-                                    />
-
+<Chip
+    color="primary"
+    variant="outlined"
+    size="small"
+    label={`${playlist.songs || 0} Songs`}
+/>
                                 </CardContent>
 
                                 <CardActions
@@ -257,7 +276,7 @@ const handleDeletePlaylist = async (
                                         px: 2,
                                         pb: 2,
                                         pt: 0,
-                                        gap: 1,
+                                        gap: 1.5,
                                         flexWrap: "wrap",
                                     }}
                                 >
@@ -304,6 +323,11 @@ const handleDeletePlaylist = async (
                 }
                 fullWidth
                 maxWidth="sm"
+                PaperProps={{
+    sx: {
+        borderRadius: 4,
+    },
+}}
             >
 
                 <DialogTitle>
@@ -317,6 +341,9 @@ const handleDeletePlaylist = async (
                     <TextField
                         autoFocus
                         fullWidth
+                        sx={{
+    borderRadius: 3,
+}}
                         margin="normal"
                         label="Playlist Name"
                         value={playlistName}

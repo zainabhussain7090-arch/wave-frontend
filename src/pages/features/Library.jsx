@@ -45,13 +45,10 @@ const loadLibrary = async () => {
     try {
 
         const favoriteResponse = await getFavorites();
-        console.log("Favorites:", favoriteResponse);
 
         const playlistResponse = await getPlaylists();
-        console.log("Playlists:", playlistResponse);
 
         const recentResponse = await getRecentlyPlayed();
-        console.log("Recent:", recentResponse);
 
         setFavorites(favoriteResponse.data);
         setPlaylists(playlistResponse.data);
@@ -114,9 +111,19 @@ const loadLibrary = async () => {
 
                     <Card
                         sx={{
-                            borderRadius: 3,
-                            cursor: "pointer",
-                            height: "100%",
+borderRadius: 5,
+cursor: "pointer",
+height: "100%",
+border: "1px solid",
+borderColor: "divider",
+boxShadow: 0,
+transition: ".25s",
+
+"&:hover": {
+    transform: "translateY(-6px)",
+    borderColor: "primary.main",
+    boxShadow: 8,
+},
                         }}
                         onClick={() =>
                             navigate("/favorites")
@@ -134,6 +141,8 @@ const loadLibrary = async () => {
                                 <Avatar
                                     sx={{
                                         bgcolor: "error.main",
+                                        width: 56,
+height: 56,
                                     }}
                                 >
                                     <FavoriteRoundedIcon />
@@ -171,9 +180,19 @@ const loadLibrary = async () => {
 
                     <Card
                         sx={{
-                            borderRadius: 3,
-                            cursor: "pointer",
-                            height: "100%",
+borderRadius: 5,
+cursor: "pointer",
+height: "100%",
+border: "1px solid",
+borderColor: "divider",
+boxShadow: 0,
+transition: ".25s",
+
+"&:hover": {
+    transform: "translateY(-6px)",
+    borderColor: "primary.main",
+    boxShadow: 8,
+},
                         }}
                         onClick={() =>
                             navigate("/playlists")
@@ -191,6 +210,8 @@ const loadLibrary = async () => {
                                 <Avatar
                                     sx={{
                                         bgcolor: "primary.main",
+                                        width: 56,
+height: 56,
                                     }}
                                 >
                                     <PlaylistPlayRoundedIcon />
@@ -226,14 +247,19 @@ const loadLibrary = async () => {
 
                 <Grid item xs={12} md={4}>
 
-                    <Card
-                        sx={{
-                            borderRadius: 3,
-                            cursor: "pointer",
-                            height: "100%",
-                        }}
-                    >
+<Card
+    sx={{
+        borderRadius: 5,
+        border: "1px solid",
+        borderColor: "divider",
+        boxShadow: 0,
 
+        "&:hover": {
+            boxShadow: 8,
+            transform: "translateY(-4px)",
+        },
+    }}
+>
                         <CardContent>
 
                             <Stack
@@ -245,6 +271,8 @@ const loadLibrary = async () => {
                                 <Avatar
                                     sx={{
                                         bgcolor: "success.main",
+                                        width: 56,
+height: 56,
                                     }}
                                 >
                                     <HistoryRoundedIcon />
@@ -254,8 +282,9 @@ const loadLibrary = async () => {
 
                                     <Typography
                                         variant="h6"
-                                        fontWeight={700}
-                                    >
+fontWeight={700}
+noWrap
+>
                                         Recently Played
                                     </Typography>
 
@@ -281,7 +310,7 @@ const loadLibrary = async () => {
             </Grid>
 
             <Typography
-                variant="h5"
+                variant="h4"
                 fontWeight={700}
                 mb={3}
             >
@@ -321,7 +350,19 @@ const loadLibrary = async () => {
 
                                     <Card
                                         sx={{
-                                            borderRadius: 3,
+borderRadius: 5,
+cursor: "pointer",
+height: "100%",
+border: "1px solid",
+borderColor: "divider",
+boxShadow: 0,
+transition: ".25s",
+
+"&:hover": {
+    transform: "translateY(-6px)",
+    borderColor: "primary.main",
+    boxShadow: 8,
+},
                                         }}
                                     >
 
@@ -333,12 +374,15 @@ const loadLibrary = async () => {
                                                 alignItems="center"
                                             >
 
-                                                <Avatar>
-
-                                                    <MusicNoteRoundedIcon />
-
-                                                </Avatar>
-
+<Avatar
+    sx={{
+        bgcolor: "primary.main",
+        width: 56,
+        height: 56,
+    }}
+>
+    <MusicNoteRoundedIcon />
+</Avatar>
                                                 <Box
                                                     flex={1}
                                                 >
@@ -364,8 +408,8 @@ const loadLibrary = async () => {
                                                     </Typography>
 
                                                     <Typography
-                                                        variant="caption"
-                                                        color="text.secondary"
+variant="body2"
+color="text.secondary"
                                                     >
                                                         {new Date(
                                                             play.played_at

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-
+import SongCard from "../../components/songs/SongCard";
 import {
     Box,
     Typography,
@@ -23,7 +23,7 @@ import {
     Avatar,
     InputAdornment,
 } from "@mui/material";
-
+import Grid from "@mui/material/Grid";
 import SearchIcon from "@mui/icons-material/Search";
 import EditRoundedIcon from "@mui/icons-material/EditRounded";
 import DeleteRoundedIcon from "@mui/icons-material/DeleteRounded";
@@ -34,6 +34,7 @@ import CalendarMonthRoundedIcon from "@mui/icons-material/CalendarMonthRounded";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import { getAlbums } from "../../services/albumService";
 import UploadSongDialog from "../../components/songs/UploadSongDialog";
+import AlbumRoundedIcon from "@mui/icons-material/AlbumRounded";
 
 import {
     getSongs,
@@ -355,386 +356,36 @@ const [uploadOpen, setUploadOpen] = useState(false);
 
             </Stack>
 
-            <TableContainer>
+<Box>
 
-                <Table>
+    {loading ? (
 
-                    <TableHead>
+        <Paper sx={{ p: 5, textAlign: "center" }}>
+            <Typography>Loading songs...</Typography>
+        </Paper>
 
-                        <TableRow>
+    ) : paginatedSongs.length === 0 ? (
 
-                            <TableCell>
-                                Cover
-                            </TableCell>
+        <Paper sx={{ p: 5, textAlign: "center" }}>
+            <Typography>No songs found.</Typography>
+        </Paper>
 
-                            <TableCell>
-                                Song
-                            </TableCell>
+    ) : (
 
-                            <TableCell>
-                                Album
-                            </TableCell>
+        paginatedSongs.map((song) => (
 
-                            <TableCell align="center">
-                                Plays
-                            </TableCell>
-
-                            <TableCell align="center">
-                                Likes
-                            </TableCell>
-
-                            <TableCell>
-                                Preview
-                            </TableCell>
-
-                            <TableCell>
-                                Status
-                            </TableCell>
-
-                            <TableCell>
-                                Release Date
-                            </TableCell>
-
-                            <TableCell>
-                                Uploaded
-                            </TableCell>
-
-                            <TableCell align="center">
-                                Actions
-                            </TableCell>
-
-                        </TableRow>
-
-                    </TableHead>
-
-                    <TableBody>                        {loading ? (
-
-                            <TableRow>
-
-                                <TableCell
-                                    colSpan={10}
-                                    align="center"
-                                >
-
-                                    <Typography py={4}>
-                                        Loading songs...
-                                    </Typography>
-
-                                </TableCell>
-
-                            </TableRow>
-
-                        ) : paginatedSongs.length === 0 ? (
-
-                            <TableRow>
-
-                                <TableCell
-                                    colSpan={10}
-                                    align="center"
-                                >
-
-                                    <Typography py={4}>
-                                        No songs found.
-                                    </Typography>
-
-                                </TableCell>
-
-                            </TableRow>
-
-                        ) : (
-
-                            paginatedSongs.map((song) => (
-
-                                <TableRow
-                                    hover
-                                    key={song.id}
-                                >
-
-                                    {/* Cover */}
-
-                                    <TableCell>
-
-                                        {song.cover_image ? (
-
-                                            <Avatar
-                                                src={`http://localhost:5000/${song.cover_image}`}
-                                                variant="rounded"
-                                                sx={{
-                                                    width: 60,
-                                                    height: 60,
-                                                }}
-                                            />
-
-                                        ) : (
-
-                                            <Avatar
-                                                variant="rounded"
-                                                sx={{
-                                                    width: 60,
-                                                    height: 60,
-                                                }}
-                                            >
-
-                                                <MusicNoteRoundedIcon />
-
-                                            </Avatar>
-
-                                        )}
-
-                                    </TableCell>
-
-                                    {/* Song */}
-
-                                    <TableCell>
-
-                                        <Typography
-                                            fontWeight={700}
-                                        >
-                                            {song.title}
-                                        </Typography>
-
-                                        <Typography
-                                            variant="body2"
-                                            color="text.secondary"
-                                        >
-                                            {song.artist?.stage_name || "-"}
-                                        </Typography>
-
-                                    </TableCell>
-
-                                    {/* Album */}
-
-                                    <TableCell>
-
-                                        {song.album?.title || "Single"}
-
-                                    </TableCell>
-
-                                    {/* Plays */}
-
-                                    <TableCell align="center">
-
-                                        <Stack
-                                            direction="row"
-                                            spacing={1}
-                                            justifyContent="center"
-                                            alignItems="center"
-                                        >
-
-                                            <HeadphonesRoundedIcon
-                                                color="primary"
-                                                fontSize="small"
-                                            />
-
-                                            <Typography
-                                                fontWeight={600}
-                                            >
-                                                {song.playCount || 0}
-                                            </Typography>
-
-                                        </Stack>
-
-                                    </TableCell>
-
-                                    {/* Likes */}
-
-                                    <TableCell align="center">
-
-                                        <Stack
-                                            direction="row"
-                                            spacing={1}
-                                            justifyContent="center"
-                                            alignItems="center"
-                                        >
-
-                                            <FavoriteRoundedIcon
-                                                sx={{
-                                                    color: "#ef4444",
-                                                    fontSize: 18,
-                                                }}
-                                            />
-
-                                            <Typography
-                                                fontWeight={600}
-                                            >
-                                                {song.likeCount || 0}
-                                            </Typography>
-
-                                        </Stack>
-
-                                    </TableCell>                                    {/* Preview */}
-
-                                    <TableCell>
-
-                                        {song.audio_path ? (
-
-                                            <audio
-                                                controls
-                                                preload="none"
-                                                style={{
-                                                    width: 180,
-                                                }}
-                                            >
-
-                                                <source
-                                                    src={`http://localhost:5000/${song.audio_path}`}
-                                                    type="audio/mpeg"
-                                                />
-
-                                                Your browser does not support the audio element.
-
-                                            </audio>
-
-                                        ) : (
-
-                                            "-"
-
-                                        )}
-
-                                    </TableCell>
-
-                                    {/* Status */}
-
-                                    <TableCell>
-
-                                        <Chip
-                                            label={song.status}
-                                            color={statusColor(song.status)}
-                                            size="small"
-                                        />
-
-                                    </TableCell>
-
-                                    {/* Release Date */}
-
-                                    <TableCell>
-
-                                        <Stack
-                                            direction="row"
-                                            spacing={1}
-                                            alignItems="center"
-                                        >
-
-                                            <CalendarMonthRoundedIcon
-                                                fontSize="small"
-                                                color="action"
-                                            />
-
-                                            <Typography
-                                                variant="body2"
-                                            >
-
-                                                {song.release_date
-                                                    ? new Date(
-                                                          song.release_date
-                                                      ).toLocaleDateString()
-                                                    : "-"}
-
-                                            </Typography>
-
-                                        </Stack>
-
-                                    </TableCell>
-
-                                    {/* Uploaded */}
-
-                                    <TableCell>
-
-                                        <Typography
-                                            variant="body2"
-                                        >
-
-                                            {song.createdAt
-                                                ? new Date(
-                                                      song.createdAt
-                                                  ).toLocaleDateString()
-                                                : "-"}
-
-                                        </Typography>
-
-                                    </TableCell>
-
-                                    {/* Actions */}
-
-                                    <TableCell
-                                        align="center"
-                                    >
-
-                                        <Stack
-                                            direction="row"
-                                            spacing={1}
-                                            justifyContent="center"
-                                        >
-
-                                            <Button
-                                                size="small"
-                                                variant="outlined"
-                                                startIcon={
-                                                    <EditRoundedIcon />
-                                                }
-                                                onClick={() =>
-                                                    handleEdit(song)
-                                                }
-                                            >
-                                                Edit
-                                            </Button>
-
-                                            <Button
-                                                size="small"
-                                                color="error"
-                                                variant="contained"
-                                                startIcon={
-                                                    <DeleteRoundedIcon />
-                                                }
-                                                onClick={() =>
-                                                    handleDelete(song.id)
-                                                }
-                                            >
-                                                Delete
-                                            </Button>
-
-                                        </Stack>
-
-                                    </TableCell>
-
-                                </TableRow>
-
-                            ))
-
-                        )}
-
-                    </TableBody>
-
-                </Table>
-
-            </TableContainer>            <TablePagination
-                component="div"
-                count={filteredSongs.length}
-                page={page}
-                onPageChange={(event, newPage) =>
-                    setPage(newPage)
-                }
-                rowsPerPage={rowsPerPage}
-                onRowsPerPageChange={(event) => {
-
-                    setRowsPerPage(
-                        parseInt(
-                            event.target.value,
-                            10
-                        )
-                    );
-
-                    setPage(0);
-
-                }}
-                rowsPerPageOptions={[
-                    5,
-                    10,
-                    15,
-                    20,
-                ]}
+            <SongCard
+                key={song.id}
+                song={song}
+                onEdit={handleEdit}
+                onDelete={handleDelete}
             />
 
+        ))
+
+    )}
+
+</Box>
             <Box
                 mt={3}
                 display="flex"

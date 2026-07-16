@@ -127,12 +127,13 @@ const goBack = () => {
 
             <div
                 style={{
-                    width: "500px",
-                    background: "#181818",
-                    borderRadius: "18px",
+width: "650px",
+maxWidth: "100%",
+background: "#1F2937",
+borderRadius: "24px",
                     padding: "35px",
                     color: "white",
-                    boxShadow: "0 10px 25px rgba(0,0,0,0.4)"
+boxShadow: "0 20px 45px rgba(0,0,0,.35)"
                 }}
             >
 
@@ -160,8 +161,8 @@ const goBack = () => {
                         }
                         alt="Profile"
                         style={{
-                            width: "150px",
-                            height: "150px",
+                            width: "170px",
+                            height: "170px",
                             borderRadius: "50%",
                             objectFit: "cover",
                             border: "4px solid #1DB954"
@@ -247,7 +248,7 @@ const inputStyle = {
     padding: "12px",
     marginTop: "8px",
     marginBottom: "18px",
-    borderRadius: "8px",
+    borderRadius: "12px",
     border: "none",
     background: "#282828",
     color: "white",
@@ -266,7 +267,7 @@ const saveButton = {
     background: "#1DB954",
     color: "white",
     border: "none",
-    borderRadius: "30px",
+    borderRadius: "12px",
     fontSize: "16px",
     fontWeight: "bold",
     cursor: "pointer",

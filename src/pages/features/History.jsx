@@ -66,8 +66,14 @@ function History() {
     }
         return (
 
-        <Box sx={{ p: 3 }}>
-
+<Box
+    sx={{
+        p: {
+            xs: 2,
+            md: 3,
+        },
+    }}
+>
             <Typography
                 variant="h4"
                 fontWeight={700}
@@ -112,13 +118,22 @@ function History() {
                                 key={play.id}
                             >
 
-                                <Card
-                                    sx={{
-                                        borderRadius: 3,
-                                        height: "100%",
-                                    }}
-                                >
+<Card
+    sx={{
+        borderRadius: 5,
+        height: "100%",
+        border: "1px solid",
+        borderColor: "divider",
+        boxShadow: 0,
+        transition: ".25s",
 
+        "&:hover": {
+            transform: "translateY(-6px)",
+            borderColor: "primary.main",
+            boxShadow: 8,
+        },
+    }}
+>
                                     <CardContent>
 
                                         <Box
@@ -131,8 +146,12 @@ function History() {
                                             {song.cover_image ? (
 
                                                 <Avatar
-                                                    src={`http://localhost:5000/${song.cover_image}`}
-                                                    sx={{
+src={
+    song.cover_image
+        ? `http://localhost:5000/${song.cover_image}`
+        : `http://localhost:5000/${song.album?.cover_image}`
+}
+                                                sx={{
                                                         width: 70,
                                                         height: 70,
                                                     }}
@@ -140,13 +159,13 @@ function History() {
 
                                             ) : (
 
-                                                <Avatar
-                                                    sx={{
-                                                        width: 70,
-                                                        height: 70,
-                                                    }}
-                                                >
-
+<Avatar
+    sx={{
+        width: 80,
+        height: 80,
+        bgcolor: "primary.main",
+    }}
+>
                                                     <MusicNoteRoundedIcon />
 
                                                 </Avatar>
@@ -154,11 +173,11 @@ function History() {
                                             )}
 
                                             <Box flex={1}>
-
-                                                <Typography
-                                                    variant="h6"
-                                                    fontWeight={700}
-                                                >
+<Typography
+    variant="h6"
+    fontWeight={700}
+    noWrap
+>
                                                     {song.title}
                                                 </Typography>
 
@@ -184,10 +203,11 @@ function History() {
                                         <audio
                                             controls
                                             preload="none"
-                                            style={{
-                                                width: "100%",
-                                            }}
-                                        >
+style={{
+    width: "100%",
+    height: 38,
+}}
+>
                                             <source
                                                 src={`http://localhost:5000/${song.audio_path}`}
                                                 type="audio/mpeg"
@@ -195,8 +215,8 @@ function History() {
                                         </audio>
 
                                         <Typography
-                                            variant="caption"
-                                            color="text.secondary"
+variant="body2"
+color="text.secondary"
                                             display="block"
                                             mt={2}
                                         >

@@ -19,7 +19,6 @@ export const createAlbum = async (data) => {
     formData.append("title", data.title);
     formData.append("description", data.description || "");
     formData.append("release_date", data.release_date || "");
-    formData.append("artist_id", data.artist_id);
 
     if (data.cover_image) {
         formData.append("cover_image", data.cover_image);
@@ -39,10 +38,30 @@ export const createAlbum = async (data) => {
 };
 // Update Album
 export const updateAlbum = async (id, data) => {
-    const response = await api.put(`/albums/${id}`, data);
-    return response.data;
-};
 
+    const formData = new FormData();
+
+    formData.append("title", data.title);
+    formData.append("description", data.description || "");
+    formData.append("release_date", data.release_date || "");
+
+    if (data.cover_image) {
+        formData.append("cover_image", data.cover_image);
+    }
+
+    const response = await api.put(
+        `/albums/${id}`,
+        formData,
+        {
+            headers: {
+                "Content-Type": "multipart/form-data",
+            },
+        }
+    );
+
+    return response.data;
+
+};
 // Delete Album
 export const deleteAlbum = async (id) => {
     const response = await api.delete(`/albums/${id}`);
@@ -53,3 +72,7 @@ export const publishAlbum = (id) =>
 
 export const archiveAlbum = (id) =>
     api.patch(`/albums/${id}/archive`);
+export const getMyAlbums = async () => {
+    const response = await api.get("/albums/my-albums");
+    return response.data;
+};

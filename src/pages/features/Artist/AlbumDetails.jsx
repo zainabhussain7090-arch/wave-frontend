@@ -107,7 +107,7 @@ function AlbumDetails() {
                 elevation={4}
                 sx={{
                     p: 4,
-                    borderRadius: 4,
+                    borderRadius: 5,
                     mb: 4,
                     background:
                         "linear-gradient(135deg,#222,#111)",
@@ -125,7 +125,7 @@ function AlbumDetails() {
 
                         <Card
                             sx={{
-                                borderRadius: 4,
+                                borderRadius: 5,
                                 overflow: "hidden",
                             }}
                         >
@@ -137,7 +137,7 @@ function AlbumDetails() {
                                         ? `http://localhost:5000/${album.cover_image}`
                                         : "/default-cover.png"
                                 }
-                                height="320"
+                                height="360"
                             />
 
                         </Card>
@@ -279,11 +279,11 @@ function AlbumDetails() {
 
                 <Box
                     display="grid"
-                    gridTemplateColumns="70px 1.8fr 120px 160px 120px"
+gridTemplateColumns="60px 2fr 120px 120px 220px"
                     gap={2}
                     px={3}
                     py={2}
-                    bgcolor="#f5f5f5"
+bgcolor="background.default"
                     fontWeight={700}
                 >
                     <Typography>#</Typography>
@@ -331,7 +331,7 @@ function AlbumDetails() {
                         <Box
                             key={song.id}
                             display="grid"
-                            gridTemplateColumns="70px 1.8fr 120px 160px 120px"
+gridTemplateColumns="60px 2fr 120px 120px 220px"
                             gap={2}
                             alignItems="center"
                             px={3}
@@ -339,37 +339,58 @@ function AlbumDetails() {
                             sx={{
                                 transition: ".2s",
                                 "&:hover": {
-                                    bgcolor: "#fafafa",
+                                    bgcolor: "action.hover",
                                 },
                             }}
                         >
 
-                            <Typography
-                                fontWeight={600}
-                            >
-                                {index + 1}
-                            </Typography>
+<Typography
+    fontWeight={700}
+    color="primary.main"
+>
+    {(index + 1).toString().padStart(2, "0")}
+</Typography>
+<Box
+    display="flex"
+    alignItems="center"
+    gap={2}
+>
 
-                            <Box>
+    <CardMedia
+        component="img"
+        image={
+            song.cover_image
+                ? `http://localhost:5000/${song.cover_image}`
+                : song.album?.cover_image
+                ? `http://localhost:5000/${song.album.cover_image}`
+                : "/default-cover.png"
+        }
+        sx={{
+            width: 52,
+            height: 52,
+            borderRadius: 2,
+            objectFit: "cover",
+        }}
+    />
 
-                                <Typography
-                                    fontWeight={600}
-                                >
-                                    {song.title}
-                                </Typography>
+    <Box>
 
-                                {song.description && (
-                                    <Typography
-                                        variant="body2"
-                                        color="text.secondary"
-                                        noWrap
-                                    >
-                                        {song.description}
-                                    </Typography>
-                                )}
+        <Typography
+            fontWeight={700}
+        >
+            {song.title}
+        </Typography>
 
-                            </Box>
+        <Typography
+            variant="body2"
+            color="text.secondary"
+        >
+            {song.artist?.stage_name || album.artist?.stage_name}
+        </Typography>
 
+    </Box>
+
+</Box>
                             <Typography>
                                 {formatDuration(song.duration)}
                             </Typography>
@@ -385,15 +406,13 @@ function AlbumDetails() {
                                 }
                                 size="small"
                             />
-
-                            <audio
-                                controls
-                                preload="none"
-                                style={{
-                                    width: "100%",
-                                    maxWidth: 140,
-                                }}
-                            >
+<audio
+    controls
+    preload="none"
+    style={{
+        width: "210px",
+        height: "36px",
+    }}>
                                 <source
                                     src={`http://localhost:5000/${song.audio_path}`}
                                 />

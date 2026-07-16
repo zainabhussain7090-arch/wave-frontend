@@ -4,59 +4,65 @@ import Header from "./Header";
 import Footer from "./Footer";
 
 function DashboardLayout({ children }) {
-
     return (
-
         <Box
             sx={{
                 display: "flex",
                 minHeight: "100vh",
-                width: "100%",
-                bgcolor: "#0B1120",
-                color: "#F8FAFC",
-                overflow: "hidden",
+                bgcolor: "background.default",
             }}
         >
-
             <Sidebar />
 
-<Box
-    sx={{
-        flex: 1,
-        ml: {
-            xs: 0,
-            lg: "270px",
-        },
-        minHeight: "100vh",
-        display: "flex",
-        flexDirection: "column",
-        bgcolor: "#0B1120",
-        overflow: "hidden",
-    }}
->
+            <Box
+                sx={{
+                    flex: 1,
+                    display: "flex",
+                    flexDirection: "column",
+                    minWidth: 0,
 
-    <Header />
+                    ml: {
+                        md: "250px",
+                    },
 
-    <Box
-        component="main"
-        sx={{
-            flex: 1,
-            px: 4,
-            py: 4,
-            bgcolor: "#0B1120",
-        }}
-    >
-        {children}
-    </Box>
+                    transition: "margin .25s ease",
+                }}
+            >
+                <Header />
 
-    <Footer />
+                <Box
+                    component="main"
+                    sx={{
+                        flex: 1,
 
-</Box>
+                        px: {
+                            xs: 2,
+                            sm: 3,
+                            md: 4,
+                        },
 
-             </Box>
+                        pt: 2,
 
+                        pb: 3,
+
+                        overflowX: "hidden",
+                    }}
+                >
+                    <Box
+                        sx={{
+                            width: "100%",
+                            maxWidth: 1400,
+                            mx: "auto",
+                        }}
+                    >
+                        {children}
+                    </Box>
+                </Box>
+
+                <Footer />
+            </Box>
+        </Box>
     );
-
 }
 
 export default DashboardLayout;

@@ -198,7 +198,10 @@ const filteredSongs = useMemo(() => {
                 onChange={(e) =>
                     setSearch(e.target.value)
                 }
-                sx={{ mb: 3 }}
+sx={{
+    mb: 3,
+    borderRadius: 3,
+}}
                 InputProps={{
                     startAdornment: (
                         <InputAdornment position="start">
@@ -234,34 +237,52 @@ const filteredSongs = useMemo(() => {
                     lg={3}
                     key={favorite.id}
                 >
-                    <Card
-                        sx={{
-                            height: "100%",
-                            borderRadius: 3,
-                            display: "flex",
-                            flexDirection: "column",
-                        }}
-                    >
+<Card
+    sx={{
+        height: "100%",
+        borderRadius: 5,
+        display: "flex",
+        flexDirection: "column",
+        border: "1px solid",
+        borderColor: "divider",
+        boxShadow: 0,
+        transition: ".25s",
+
+        "&:hover": {
+            transform: "translateY(-6px)",
+            borderColor: "primary.main",
+            boxShadow: 8,
+        },
+    }}
+>
                         {song.cover_image ? (
-                            <CardMedia
-                                component="img"
-                                height="220"
-                                image={`http://localhost:5000/${song.cover_image}`}
-                                alt={song.title}
-                            />
-                        ) : (
+<CardMedia
+    component="img"
+    height="260"
+    image={
+        song.cover_image
+            ? `http://localhost:5000/${song.cover_image}`
+            : song.album?.cover_image
+            ? `http://localhost:5000/${song.album.cover_image}`
+            : "/default-cover.png"
+    }
+    alt={song.title}
+/>
+) : (
                             <Box
                                 display="flex"
                                 justifyContent="center"
                                 alignItems="center"
                                 height={220}
                             >
-                                <Avatar
-                                    sx={{
-                                        width: 80,
-                                        height: 80,
-                                    }}
-                                >
+<Avatar
+    sx={{
+        width: 90,
+        height: 90,
+        bgcolor: "primary.main",
+    }}
+>
+                                
                                     <MusicNoteRoundedIcon />
                                 </Avatar>
                             </Box>
@@ -309,10 +330,11 @@ const filteredSongs = useMemo(() => {
                                 <audio
                                     controls
                                     preload="none"
-                                    style={{
-                                        width: "100%",
-                                    }}
-                                >
+style={{
+    width: "100%",
+    height: 38,
+}}
+>
                                     <source
                                         src={`http://localhost:5000/${song.audio_path}`}
                                         type="audio/mpeg"
@@ -323,12 +345,11 @@ const filteredSongs = useMemo(() => {
                             </Box>
                         </CardContent>
 <CardActions
-    sx={{
-        p: 2,
-        pt: 0,
-        display: "flex",
-        gap: 1,
-    }}
+sx={{
+    p: 2,
+    pt: 0,
+    gap: 1.5,
+}}
 >
 
     <Button

@@ -91,7 +91,6 @@ function CreateAlbumDialog({
             setLoading(true);
 
             await createAlbum({
-                artist_id: artistId,
                 title,
                 description,
                 cover_image: coverImage,

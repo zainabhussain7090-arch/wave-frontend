@@ -60,15 +60,15 @@ function CardItem({
                 height: "100%",
                 borderRadius: 4,
                 overflow: "hidden",
-                background: "linear-gradient(145deg,#1E293B,#111827)",
-                border: "1px solid rgba(255,255,255,.08)",
-                transition: ".3s",
-
-                "&:hover": {
-                    transform: "translateY(-8px)",
-                    borderColor: "#6366F1",
-                    boxShadow: "0 18px 40px rgba(0,0,0,.35)",
-                },
+background: "background.paper",
+border: "1px solid",
+borderColor: "divider",
+transition: ".3s",
+"&:hover": {
+    transform: "translateY(-6px)",
+    borderColor: "primary.main",
+    boxShadow: 8,
+},
             }}
         >
 
@@ -83,10 +83,10 @@ function CardItem({
 
                     <Avatar
                         sx={{
-                            bgcolor: "rgba(99,102,241,.15)",
-                            color: "#818CF8",
-                            width: 52,
-                            height: 52,
+bgcolor: "primary.main",
+color: "#fff",
+width: 58,
+height: 58,
                         }}
                     >
                         {iconMap[title] || <MusicNoteRoundedIcon />}
@@ -94,7 +94,7 @@ function CardItem({
 
                     <ArrowForwardRoundedIcon
                         sx={{
-                            color: "#818CF8",
+color: "primary.main",
                             transition: ".3s",
                         }}
                     />
@@ -103,7 +103,7 @@ function CardItem({
 
                 <Typography
                     sx={{
-                        color: "#CBD5E1",
+color: "text.secondary",
                         fontWeight: 600,
                         fontSize: 15,
                     }}
@@ -116,7 +116,7 @@ function CardItem({
                         mt: 1,
                         fontSize: 32,
                         fontWeight: 700,
-                        color: "#fff",
+color: "text.primary",
                     }}
                 >
                     {description}
@@ -125,7 +125,7 @@ function CardItem({
                 <Typography
                     sx={{
                         mt: 2,
-                        color: "#94A3B8",
+color: "text.secondary",
                         fontSize: 13,
                     }}
                 >

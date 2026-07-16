@@ -358,22 +358,41 @@ const confirmDelete = async () => {
             sortable: false,
             renderCell: (params) => (
                 <>
-                    <IconButton
-                        color="primary"
+<IconButton
+    color="primary"
+    sx={{
+        bgcolor: "background.default",
+
+        "&:hover": {
+            bgcolor: "action.hover",
+        },
+    }}
                         onClick={() => handleView(params.row)}
                     >
                         <VisibilityIcon />
                     </IconButton>
+<IconButton
+    color="primary"
+    sx={{
+        bgcolor: "background.default",
 
-                    <IconButton
-                        color="warning"
+        "&:hover": {
+            bgcolor: "action.hover",
+        },
+    }}
                         onClick={() => handleEdit(params.row)}
                     >
                         <EditIcon />
                     </IconButton>
+<IconButton
+    color="primary"
+    sx={{
+        bgcolor: "background.default",
 
-                    <IconButton
-                        color="error"
+        "&:hover": {
+            bgcolor: "action.hover",
+        },
+    }}
                         onClick={() => handleDelete(params.row)}
                     >
                         <DeleteIcon />
@@ -386,14 +405,22 @@ const confirmDelete = async () => {
     return (
         <Box p={3}>
 
-            <Typography
-                variant="h4"
-                fontWeight="bold"
-                mb={3}
-            >
-                User Management
-            </Typography>
+<Box mb={3}>
 
+    <Typography
+        variant="h4"
+        fontWeight={700}
+    >
+        User Management
+    </Typography>
+
+    <Typography
+        color="text.secondary"
+    >
+        Manage users, roles and account status.
+    </Typography>
+
+</Box>
             <Box
                 display="flex"
                 justifyContent="space-between"
@@ -401,6 +428,9 @@ const confirmDelete = async () => {
             >
 <Button
     variant="contained"
+    sx={{
+    borderRadius: 3,
+}}
     color="error"
     disabled={selectedRows.length === 0}
     onClick={handleBulkDelete}
@@ -412,24 +442,42 @@ const confirmDelete = async () => {
                     size="small"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    sx={{ width: 350 }}
-                />
+sx={{
+    width: {
+        xs: "100%",
+        md: 350,
+    },
+}}
+/>
 
             </Box>
 
             {loading ? (
-
-                <Box
-                    display="flex"
-                    justifyContent="center"
-                    mt={8}
-                >
+<Box
+    display="flex"
+    justifyContent="space-between"
+    alignItems="center"
+    flexWrap="wrap"
+    gap={2}
+    mb={3}
+>
+                
                     <CircularProgress />
                 </Box>
 
             ) : (
+<Box
+    sx={{
+        bgcolor: "background.paper",
+        borderRadius: 4,
+        overflow: "hidden",
+        border: "1px solid",
+        borderColor: "divider",
+    }}
+>
+
 <DataGrid
-    rows={filteredUsers}
+                rows={filteredUsers}
     columns={columns}
 
     checkboxSelection
@@ -449,6 +497,7 @@ const confirmDelete = async () => {
 
     pageSizeOptions={[5, 10, 20]}
 />
+</Box>
             )}
                         {/* View User */}
             <ViewUserDialog

@@ -254,20 +254,27 @@ function Sidebar() {
 
     return (
         <Box
-            sx={{
-                width: 260,
-                position: "fixed",
-                left: 0,
-                top: 0,
-                bottom: 0,
-                bgcolor: "#0F172A",
-                borderRight: "1px solid rgba(255,255,255,.08)",
-                display: "flex",
-                flexDirection: "column",
-                px: 3,
-                py: 2,
-            }}
-        >
+    sx={{
+        width: {
+            xs: 72,
+            sm: 220,
+            lg: 260,
+        },
+        flexShrink: 0,
+        bgcolor: "#0F172A",
+        borderRight: "1px solid rgba(255,255,255,.08)",
+        display: "flex",
+        flexDirection: "column",
+        px: {
+            xs: 1,
+            sm: 2,
+            lg: 3,
+        },
+        py: 2,
+        overflow: "hidden",
+        minHeight: "calc(100vh - 100px)", // Header height
+    }}
+>
 
             <Box
                 sx={{
@@ -290,8 +297,9 @@ function Sidebar() {
                     fontWeight={700}
                     fontSize={24}
                     color="white"
+                    sx={{ display: { xs: "none", sm: "block" } }}
                 >
-                    Wave Studio
+                    
                 </Typography>
 
             </Box>
@@ -302,6 +310,7 @@ function Sidebar() {
                     fontSize: 13,
                     mb: 3,
                     ml: 0.5,
+                    display: { xs: "none", sm: "block" },
                 }}
             >
                 {role}
@@ -319,6 +328,7 @@ function Sidebar() {
                     flex: 1,
                     overflowY: "auto",
                     pr: 1,
+                    maxHeight: "calc(100vh - 160px)",
 
                     "&::-webkit-scrollbar": {
                         width: 6,
@@ -367,13 +377,16 @@ function Sidebar() {
                             <ListItemIcon
                                 sx={{
                                     color: "inherit",
-                                    minWidth: 40,
+                                    minWidth: { xs: 36, sm: 40 },
                                 }}
                             >
                                 {item.icon}
                             </ListItemIcon>
 
-                            <ListItemText primary={item.title} />
+                            <ListItemText
+                                primary={item.title}
+                                sx={{ display: { xs: "none", sm: "block" } }}
+                            />
 
                         </ListItemButton>
 

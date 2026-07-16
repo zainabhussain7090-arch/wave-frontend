@@ -106,9 +106,10 @@ setCategories(categoriesResponse.data.data || []);
                 onChange={(e) =>
                     setSearch(e.target.value)
                 }
-                sx={{
-                    mb: 5,
-                }}
+sx={{
+    mb: 5,
+    borderRadius: 5,
+}}
                 InputProps={{
                     startAdornment: (
 
@@ -156,12 +157,12 @@ setCategories(categoriesResponse.data.data || []);
                             <Card
                                 sx={{
                                     height: "100%",
-                                    borderRadius: 3,
+                                    borderRadius: 5,
                                     transition: ".3s",
 
                                     "&:hover": {
                                         transform: "translateY(-6px)",
-                                        boxShadow: 6,
+                                        boxShadow: 8,
                                     },
                                 }}
                             >
@@ -170,7 +171,7 @@ setCategories(categoriesResponse.data.data || []);
 
                                     <CardMedia
                                         component="img"
-                                        height="180"
+                                        height="220"
                                         image={`http://localhost:5000/${song.cover_image}`}
                                         alt={song.title}
                                     />
@@ -178,7 +179,7 @@ setCategories(categoriesResponse.data.data || []);
                                 ) : (
 
                                     <Box
-                                        height={180}
+                                        height={220}
                                         display="flex"
                                         justifyContent="center"
                                         alignItems="center"
@@ -275,21 +276,20 @@ setCategories(categoriesResponse.data.data || []);
                         lg={2}
                         key={album.id}
                     >
-
 <Card
     onClick={() =>
-        navigate(`/artists/${artist.id}`)
+        navigate(`/albums/${album.id}`)
     }
     sx={{
         textAlign: "center",
-        borderRadius: 3,
+        borderRadius: 5,
         p: 3,
         cursor: "pointer",
         transition: ".3s",
 
         "&:hover": {
             transform: "translateY(-6px)",
-            boxShadow: 6,
+            boxShadow: 8,
         },
     }}
 >
@@ -297,7 +297,7 @@ setCategories(categoriesResponse.data.data || []);
 
                                 <CardMedia
                                     component="img"
-                                    height="180"
+                                    height="220"
                                     image={`http://localhost:5000/${album.cover_image}`}
                                     alt={album.title}
                                 />
@@ -305,7 +305,7 @@ setCategories(categoriesResponse.data.data || []);
                             ) : (
 
                                 <Box
-                                    height={180}
+                                    height={220}
                                     display="flex"
                                     justifyContent="center"
                                     alignItems="center"
@@ -377,12 +377,12 @@ setCategories(categoriesResponse.data.data || []);
                         <Card
                             sx={{
                                 textAlign: "center",
-                                borderRadius: 3,
+                                borderRadius: 5,
                                 p: 3,
                                 cursor: "pointer",
 
                                 "&:hover": {
-                                    boxShadow: 6,
+                                    boxShadow: 8,
                                 },
                             }}
                         >
@@ -453,9 +453,10 @@ setCategories(categoriesResponse.data.data || []);
                         key={category.id}
                         icon={<CategoryRoundedIcon />}
                         label={category.name}
-                        color="primary"
-                        clickable
-                    />
+variant="outlined"
+color="primary"
+clickable
+                        />
 
                 ))}
 
@@ -490,12 +491,12 @@ setCategories(categoriesResponse.data.data || []);
                                     display: "flex",
                                     alignItems: "center",
                                     p: 2,
-                                    borderRadius: 3,
+                                    borderRadius: 5,
                                     transition: ".3s",
                                     cursor: "pointer",
 
                                     "&:hover": {
-                                        boxShadow: 6,
+                                        boxShadow: 8,
                                         transform: "translateY(-4px)",
                                     },
                                 }}
@@ -508,8 +509,8 @@ setCategories(categoriesResponse.data.data || []);
                                         image={`http://localhost:5000/${song.cover_image}`}
                                         alt={song.title}
                                         sx={{
-                                            width: 90,
-                                            height: 90,
+                                            width: 100,
+                                            height: 100,
                                             borderRadius: 2,
                                         }}
                                     />

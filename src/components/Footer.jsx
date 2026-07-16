@@ -1,33 +1,37 @@
 import { Box, Typography } from "@mui/material";
 
 function Footer() {
-
     return (
-
         <Box
             component="footer"
             sx={{
-                height: 60,
-                flexShrink: 0,
+                height: 40,
                 display: "flex",
-                justifyContent: "center",
+                justifyContent: "space-between",
                 alignItems: "center",
-                bgcolor: "#0F172A",
-                borderTop: "1px solid rgba(255,255,255,.08)",
+                px: { xs: 2, md: 4 },
+
+                bgcolor: "background.paper",
+
+                borderTop: (theme) =>
+                    `1px solid ${theme.palette.divider}`,
             }}
         >
-
             <Typography
-                color="#94A3B8"
-                fontSize={14}
+                variant="caption"
+                color="text.secondary"
             >
-                © 2026 Wave Music Platform • Built with React, Node.js & MySQL
+                © 2026 Wave Music Platform
             </Typography>
 
+            <Typography
+                variant="caption"
+                color="text.secondary"
+            >
+                React • Node.js • MySQL
+            </Typography>
         </Box>
-
     );
-
 }
 
 export default Footer;

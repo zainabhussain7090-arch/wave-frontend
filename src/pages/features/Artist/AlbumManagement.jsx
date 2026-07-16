@@ -13,11 +13,13 @@ import {
     Stack,
 } from "@mui/material";
 import {
-    getAlbums,
+    getMyAlbums,
     publishAlbum,
     archiveAlbum,
+    deleteAlbum,
 } from "../../../services/albumService";
 import { useNavigate } from "react-router-dom";
+import EditAlbumDialog from "../../../components/albums/EditAlbumDialog";
 import CreateAlbumDialog from "../../../components/albums/CreateAlbumDialog";
 import { useSelector } from "react-redux";
 import FavoriteRoundedIcon from "@mui/icons-material/FavoriteRounded";
@@ -27,10 +29,12 @@ import CalendarMonthRoundedIcon from "@mui/icons-material/CalendarMonthRounded";
 function AlbumManagement() {
     const [albums, setAlbums] = useState([]);
     const [filteredAlbums, setFilteredAlbums] = useState([]);
+    const [openEdit, setOpenEdit] = useState(false);
+const [selectedAlbum, setSelectedAlbum] = useState(null);
     const [search, setSearch] = useState("");
 const [openCreate, setOpenCreate] = useState(false);
 const { user } = useSelector((state) => state.auth);
-console.log(user);
+console.log("user in album management",user);
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -39,8 +43,7 @@ console.log(user);
 
     const fetchAlbums = async () => {
         try {
-            const response = await getAlbums();
-
+const response = await getMyAlbums();
             setAlbums(response.data || []);
             setFilteredAlbums(response.data || []);
         } catch (error) {
@@ -108,6 +111,12 @@ const handleArchive = async (id) => {
     onClose={() => setOpenCreate(false)}
     onSuccess={fetchAlbums}
     artistId={user?.artist_profile?.id}
+/>
+<EditAlbumDialog
+    open={openEdit}
+    onClose={() => setOpenEdit(false)}
+    onSuccess={fetchAlbums}
+    album={selectedAlbum}
 />
             </Box>
 
@@ -281,26 +290,32 @@ sx={{
                             </CardContent>
 
                             <CardActions sx={{ px: 2, pb: 2 }}>
-                                <Button
-                                    size="small"
-                                    onClick={(e) => {
-                                        e.stopPropagation();
-                                        console.log("Edit", album.id);
-                                    }}
-                                >
-                                    Edit
-                                </Button>
+<Button
+    size="small"
+    onClick={(e) => {
+        e.stopPropagation();
+        setSelectedAlbum(album);
+        setOpenEdit(true);
+    }}
+>
+    Edit
+</Button>
+<Button
+    color="error"
+    size="small"
+    onClick={async (e) => {
+        e.stopPropagation();
 
-                                <Button
-                                    color="error"
-                                    size="small"
-                                    onClick={(e) => {
-                                        e.stopPropagation();
-                                        console.log("Delete", album.id);
-                                    }}
-                                >
-                                    Delete
-                                </Button>
+        try {
+            await deleteAlbum(album.id);
+            fetchAlbums();
+        } catch (error) {
+            console.error(error);
+        }
+    }}
+>
+    Delete
+</Button>
                             </CardActions>
                         </Card>
                     </Grid>

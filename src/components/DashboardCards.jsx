@@ -80,8 +80,7 @@ function DashboardCards({ cards = [] }) {
 
 <Grid
     container
-    spacing={3}
-    alignItems="stretch"
+    spacing={{ xs: 2, sm: 3 }}
 >
                 {[1, 2, 3].map((item) => (
 
