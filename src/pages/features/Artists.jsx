@@ -172,9 +172,16 @@ const [newStatus, setNewStatus] = useState("");
             >
                 Artist Management
             </Typography>
-
-            <TextField
-                fullWidth
+<TextField
+    fullWidth
+    sx={{
+        mb: 3,
+        "& .MuiOutlinedInput-root": {
+borderRadius: 5,
+border: "1px solid",
+borderColor: "divider",
+        },
+    }}
                 placeholder="Search artists..."
                 value={search}
                 onChange={(e) =>

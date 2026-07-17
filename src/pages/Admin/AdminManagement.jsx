@@ -342,6 +342,9 @@ const columns = [
 
                 <IconButton
                     color="primary"
+                    sx={{
+    borderRadius: 2,
+}}
                     onClick={() => handleView(params.row)}
                 >
                     <VisibilityIcon />
@@ -350,6 +353,9 @@ const columns = [
                 {canEdit(params.row) && (
                     <IconButton
                         color="warning"
+                        sx={{
+    borderRadius: 2,
+}}
                         onClick={() => handleEdit(params.row)}
                     >
                         <EditIcon />
@@ -359,6 +365,9 @@ const columns = [
                 {canDelete(params.row) && (
                     <IconButton
                         color="error"
+                        sx={{
+    borderRadius: 2,
+}}
                         onClick={() => handleDelete(params.row)}
                     >
                         <DeleteIcon />
@@ -373,23 +382,38 @@ return (
 
     <Box p={3}>
 
-        <Box
-            display="flex"
-            justifyContent="space-between"
-            alignItems="center"
-            mb={3}
-        >
+<Box
+    display="flex"
+    justifyContent="space-between"
+    alignItems="center"
+    flexWrap="wrap"
+    gap={2}
+    mb={3}
+>
+<Box>
 
-            <Typography
-                variant="h4"
-                fontWeight="bold"
-            >
-                Admin Management
-            </Typography>
+    <Typography
+        variant="h4"
+        fontWeight={700}
+    >
+        Admin Management
+    </Typography>
 
-            <Button
-                variant="contained"
-                color="success"
+    <Typography
+        variant="body2"
+        color="text.secondary"
+    >
+        Manage administrator accounts and permissions.
+    </Typography>
+
+</Box>
+<Button
+    variant="contained"
+    color="success"
+    sx={{
+        borderRadius: 2,
+        px: 3,
+    }}
                 onClick={() => setOpenAddAdmin(true)}
             >
                 + Add Admin
@@ -398,9 +422,13 @@ return (
         </Box>
 
         <Box mb={3}>
-
-            <TextField
-                fullWidth
+<TextField
+    fullWidth
+    sx={{
+        "& .MuiOutlinedInput-root": {
+            borderRadius: 3,
+        },
+    }}
                 size="small"
                 label="Search Admin"
                 placeholder="Search by name or email..."
@@ -415,44 +443,49 @@ return (
             <Box
                 display="flex"
                 justifyContent="center"
-                mt={8}
-            >
+minHeight="60vh"
+alignItems="center"
+>
                 <CircularProgress />
             </Box>
+) : (
+    <DataGrid
+        rows={filteredUsers}
+        columns={columns}
+        autoHeight
+        disableRowSelectionOnClick
+        pageSizeOptions={[5, 10, 20]}
+        initialState={{
+            pagination: {
+                paginationModel: {
+                    pageSize: 10,
+                },
+            },
+        }}
+        sx={{
+            borderRadius: 5,
+            border: "1px solid",
+            borderColor: "divider",
 
-        ) : (
-            <DataGrid
-                rows={filteredUsers}
-                columns={columns}
-                autoHeight
-                disableRowSelectionOnClick
-                pageSizeOptions={[5, 10, 20]}
-                initialState={{
-                    pagination: {
-                        paginationModel: {
-                            pageSize: 10
-                        }
-                    }
-                }}
-                sx={{
-                    borderRadius: 3,
-                    "& .MuiDataGrid-columnHeaders": {
-                        fontWeight: "bold"
-                    }
-                }}
-            />
+            "& .MuiDataGrid-columnHeaders": {
+                bgcolor: "grey.100",
+                fontWeight: 700,
+            },
 
-        )}
+            "& .MuiDataGrid-cell": {
+                alignItems: "center",
+            },
+        }}
+    />
+)}
 
-        {/* View */}
-
-        <ViewUserDialog
-            open={openView}
-            handleClose={() => setOpenView(false)}
-            user={selectedUser}
-        />
-
-        {/* Edit */}
+{/* View */}
+<ViewUserDialog
+    open={openView}
+    handleClose={() => setOpenView(false)}
+    user={selectedUser}
+/>
+{/* Edit */}
 
         <EditUserDialog
             open={openEdit}
@@ -463,11 +496,15 @@ return (
 
         {/* Delete */}
 
-        <Dialog
-            open={openDelete}
-            onClose={() => setOpenDelete(false)}
-        >
-
+<Dialog
+    open={openDelete}
+    onClose={() => setOpenDelete(false)}
+    PaperProps={{
+        sx: {
+            borderRadius: 4,
+        },
+    }}
+>
             <DialogTitle>
 
                 Delete Admin

@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-
+import {
+    getReports,
+    reviewReport,
+} from "../../services/reportService";
 import {
     Box,
     Paper,
@@ -82,33 +85,49 @@ function Reports() {
         },
     ]);
 
-    useEffect(() => {
+useEffect(() => {
 
-        const timer = setTimeout(() => {
+    fetchReports();
 
-            setLoading(false);
+}, []);
+const fetchReports = async () => {
 
-        }, 600);
+    try {
 
-        return () => clearTimeout(timer);
+        setLoading(true);
 
-    }, []);
+        const response = await getReports();
 
-    const updateStatus = (id, status) => {
+        setReports(response.data || []);
 
-        setReports((prev) =>
-            prev.map((report) =>
-                report.id === id
-                    ? {
-                        ...report,
-                        status,
-                    }
-                    : report
-            )
-        );
+    } catch (error) {
 
-    };
+        console.error(error);
 
+    } finally {
+
+        setLoading(false);
+
+    }
+
+};
+const updateStatus = async (id, status) => {
+
+    try {
+
+        await reviewReport(id, status);
+
+        fetchReports();
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Unable to update report.");
+
+    }
+
+};
     const filteredReports = useMemo(() => {
 
         return reports
@@ -176,7 +195,7 @@ function Reports() {
             elevation={3}
             sx={{
                 p: 3,
-                borderRadius: 3,
+                borderRadius: 5,
             }}
         >
 
@@ -226,6 +245,9 @@ function Reports() {
 
                 <TextField
                     fullWidth
+                    sx={{
+                  borderRadius: 3,
+                          }}
                     placeholder="Search by reporter, song, artist or reason..."
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
@@ -244,10 +266,11 @@ function Reports() {
                     onChange={(e) =>
                         setStatusFilter(e.target.value)
                     }
-                    sx={{
-                        minWidth: 180,
-                    }}
-                >
+                  sx={{
+                      minWidth: 180,
+                      borderRadius: 3,
+                        }}
+>
 
                     <MenuItem value="All">
                         All Reports
@@ -311,8 +334,13 @@ function Reports() {
 
             </Stack>
 
-            <TableContainer>
-
+<TableContainer
+    sx={{
+        borderRadius: 3,
+        border: "1px solid",
+        borderColor: "divider",
+    }}
+>
                 <Table>
 
                     <TableHead>
@@ -440,6 +468,9 @@ function Reports() {
                                             <Button
                                                 size="small"
                                                 variant="outlined"
+                                                sx={{
+    borderRadius: 2,
+}}
                                                 startIcon={
                                                     <VisibilityRoundedIcon />
                                                 }
@@ -453,6 +484,9 @@ function Reports() {
                                             <Button
                                                 size="small"
                                                 variant="contained"
+                                                sx={{
+    borderRadius: 2,
+}}
                                                 color="success"
                                                 startIcon={
                                                     <CheckCircleRoundedIcon />
@@ -474,6 +508,9 @@ function Reports() {
                                             <Button
                                                 size="small"
                                                 variant="outlined"
+                                                sx={{
+                                            borderRadius: 2,
+                                                      }}
                                                 color="error"
                                                 startIcon={
                                                     <CancelRoundedIcon />
@@ -533,6 +570,11 @@ function Reports() {
                 onClose={() => setViewOpen(false)}
                 fullWidth
                 maxWidth="sm"
+                PaperProps={{
+    sx: {
+        borderRadius: 4,
+    },
+}}
             >
 
                 <DialogTitle>
@@ -587,7 +629,7 @@ function Reports() {
                                 variant="outlined"
                                 sx={{
                                     p: 2,
-                                    bgcolor: "grey.50",
+bgcolor: "background.default",
                                 }}
                             >
                                 {selectedReport.description}
@@ -618,5 +660,4 @@ function Reports() {
     );
 
 }
-
 export default Reports;

@@ -48,3 +48,11 @@ export const getPublishedSongs = async () => {
     const response = await api.get("/songs/published");
     return response.data;
 };
+// Update Song Status
+export const updateSongStatus = async (id, status) => {
+    const response = await api.patch(`/songs/${id}/status`, {
+        status,
+    });
+
+    return response.data;
+};

@@ -263,7 +263,7 @@ function MusicManagement() {
             elevation={3}
             sx={{
                 p: 3,
-                borderRadius: 3,
+                borderRadius: 5,
             }}
         >
 
@@ -300,6 +300,9 @@ function MusicManagement() {
 
                 <TextField
                     fullWidth
+                    sx={{
+    borderRadius: 3,
+}}
                     placeholder="Search songs..."
                     value={search}
                     onChange={(e) =>
@@ -320,10 +323,11 @@ function MusicManagement() {
                     onChange={(e) =>
                         setStatusFilter(e.target.value)
                     }
-                    sx={{
-                        minWidth: 180,
-                    }}
-                >
+sx={{
+    minWidth: 180,
+    borderRadius: 3,
+}}
+>
 
                     <MenuItem value="All">
                         All
@@ -442,8 +446,8 @@ function MusicManagement() {
                                                 src={`http://localhost:5000/${song.cover_image}`}
                                                 variant="rounded"
                                                 sx={{
-                                                    width: 60,
-                                                    height: 60,
+                                                    width: 70,
+                                                    height: 70,
                                                 }}
                                             />
 
@@ -494,10 +498,11 @@ function MusicManagement() {
                                             <audio
                                                 controls
                                                 preload="none"
-                                                style={{
-                                                    width: 180,
-                                                }}
-                                            >
+style={{
+    width: 220,
+    height: 36,
+}}
+>
 
                                                 <source
                                                     src={`http://localhost:5000/${song.audio_path}`}
@@ -564,6 +569,9 @@ function MusicManagement() {
                                             <Button
                                                 size="small"
                                                 variant="outlined"
+                                                sx={{
+    borderRadius: 2,
+}}
                                                 startIcon={<EditRoundedIcon />}
                                                 onClick={() =>
                                                     handleEdit(song)
@@ -575,6 +583,9 @@ function MusicManagement() {
                                             <Button
                                                 size="small"
                                                 variant="contained"
+                                                sx={{
+    borderRadius: 2,
+}}
                                                 color="error"
                                                 startIcon={<DeleteRoundedIcon />}
                                                 onClick={() =>
@@ -620,6 +631,11 @@ function MusicManagement() {
                 rowsPerPageOptions={[5, 10, 15, 20]}
             />
             <Dialog
+            PaperProps={{
+    sx: {
+        borderRadius: 4,
+    },
+}}
                 open={open}
                 onClose={() => setOpen(false)}
                 fullWidth
@@ -636,6 +652,7 @@ function MusicManagement() {
 
                     <TextField
                         fullWidth
+  
                         label="Song Title"
                         margin="normal"
                         value={formData.title}
@@ -829,17 +846,6 @@ function MusicManagement() {
                 </Stack>
 
             </Box>
-                                                <Stack
-                direction="row"
-                justifyContent="space-between"
-                alignItems="center"
-                mt={4}
-                pt={3}
-                borderTop="1px solid"
-                borderColor="divider"
-                flexWrap="wrap"
-                gap={2}
-            >
 
                 <Typography
                     variant="body2"
@@ -870,7 +876,7 @@ function MusicManagement() {
 
                 </Stack>
 
-            </Stack>
+            
                     </Paper>
 
     );
