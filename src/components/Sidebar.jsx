@@ -1,270 +1,397 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { useSelector } from "react-redux";
+
+import {
+  Box,
+  Typography,
+  List,
+  ListItemButton,
+  ListItemIcon,
+  ListItemText,
+  Divider,
+} from "@mui/material";
 
 import HomeIcon from "@mui/icons-material/Home";
 import PersonIcon from "@mui/icons-material/Person";
 import LibraryMusicIcon from "@mui/icons-material/LibraryMusic";
 import FavoriteIcon from "@mui/icons-material/Favorite";
 import QueueMusicIcon from "@mui/icons-material/QueueMusic";
-import UploadIcon from "@mui/icons-material/Upload";
 import AnalyticsIcon from "@mui/icons-material/Analytics";
 import GroupIcon from "@mui/icons-material/Group";
 import ReportIcon from "@mui/icons-material/Report";
 import AdminPanelSettingsIcon from "@mui/icons-material/AdminPanelSettings";
-import LogoutIcon from "@mui/icons-material/Logout";
 import SecurityIcon from "@mui/icons-material/Security";
+import GraphicEqRoundedIcon from "@mui/icons-material/GraphicEqRounded";
+import AlbumIcon from "@mui/icons-material/Album";
+import HistoryRoundedIcon from "@mui/icons-material/HistoryRounded";
 import {
-    LOGIN,
-    DASHBOARD,
-    PROFILE,
-    DISCOVER_MUSIC,
-    PLAYLISTS,
-    FAVORITES,
-    UPLOAD_MUSIC,
-    MY_SONGS,
-    ANALYTICS,
-    USERS,
-    MUSIC,
-    REPORTS,
-    REPORTED_SONGS,
-    ARTISTS,
-    ADMINS,
-    PERMISSIONS
+  DASHBOARD,
+  PROFILE,
+  LIBRARY,
+  DISCOVER_MUSIC,
+  PLAYLISTS,
+  FAVORITES,
+  ANALYTICS,
+  USERS,
+  MUSIC,
+  REPORTS,
+  REPORTED_SONGS,
+  ARTISTS,
+  ADMINS,
+  PERMISSIONS,
+  ALBUMS,
+  HISTORY,
 } from "../constants/route_constants";
 
 function Sidebar() {
+  const location = useLocation();
 
-    const navigate = useNavigate();
+  const role = useSelector((state) => state.auth.user?.role);
 
-    const role = localStorage.getItem("role");
-
-    const menus = {
-
-        Listener: [
-
-            {
-                title: "Dashboard",
-                icon: <HomeIcon />,
-                link: DASHBOARD
-            },
-
-            {
-                title: "Profile",
-                icon: <PersonIcon />,
-                link: PROFILE
-            },
-
-            {
-                title: "Discover Music",
-                icon: <LibraryMusicIcon />,
-                link: DISCOVER_MUSIC
-            },
-
-            {
-                title: "Playlists",
-                icon: <QueueMusicIcon />,
-                link: PLAYLISTS
-            },
-
-            {
-                title: "Favorites",
-                icon: <FavoriteIcon />,
-                link: FAVORITES
-            }
-
-        ],
-
-        Artist: [
-
-            {
-                title: "Dashboard",
-                icon: <HomeIcon />,
-                link: DASHBOARD
-            },
-
-            {
-                title: "Profile",
-                icon: <PersonIcon />,
-                link: PROFILE
-            },
-
-            {
-                title: "Upload Music",
-                icon: <UploadIcon />,
-                link: UPLOAD_MUSIC
-            },
-
-            {
-                title: "My Songs",
-                icon: <LibraryMusicIcon />,
-                link: MY_SONGS
-            },
-
-            {
-                title: "Analytics",
-                icon: <AnalyticsIcon />,
-                link: ANALYTICS
-            }
-
-        ],
-
-        Admin: [
-
-            {
-                title: "Dashboard",
-                icon: <HomeIcon />,
-                link: DASHBOARD
-            },
-
-            {
-                title: "Profile",
-                icon: <PersonIcon />,
-                link: PROFILE
-            },
-
-            {
-                title: "Users",
-                icon: <GroupIcon />,
-                link: USERS
-            },
-
-            {
-                title: "Music",
-                icon: <LibraryMusicIcon />,
-                link: MUSIC
-            },
-
-            {
-                title: "Reports",
-                icon: <ReportIcon />,
-                link: REPORTS
-            }
-
-        ],
-
-        Moderator: [
-
-            {
-                title: "Dashboard",
-                icon: <HomeIcon />,
-                link: DASHBOARD
-            },
-
-            {
-                title: "Profile",
-                icon: <PersonIcon />,
-                link: PROFILE
-            },
-
-            {
-                title: "Reported Songs",
-                icon: <ReportIcon />,
-                link: REPORTED_SONGS
-            },
-
-            {
-                title: "Artists",
-                icon: <GroupIcon />,
-                link: ARTISTS
-            }
-
-        ],
-
-"Super Admin": [
-
-    {
+  const menus = {
+    Listener: [
+      {
         title: "Dashboard",
         icon: <HomeIcon />,
-        link: DASHBOARD
-    },
+        link: DASHBOARD,
+      },
 
-    {
+      {
         title: "Profile",
         icon: <PersonIcon />,
-        link: PROFILE
-    },
+        link: PROFILE,
+      },
 
-    {
+      {
+        title: "Discover Music",
+        icon: <LibraryMusicIcon />,
+        link: DISCOVER_MUSIC,
+      },
+
+      {
+        title: "Library",
+        icon: <LibraryMusicIcon />,
+        link: LIBRARY,
+      },
+      {
+        title: "History",
+        icon: <HistoryRoundedIcon />,
+        link: HISTORY,
+      },
+      {
+        title: "Playlists",
+        icon: <QueueMusicIcon />,
+        link: PLAYLISTS,
+      },
+
+      {
+        title: "Favorites",
+        icon: <FavoriteIcon />,
+        link: FAVORITES,
+      },
+    ],
+    Artist: [
+      {
+        title: "Dashboard",
+        icon: <HomeIcon />,
+        link: DASHBOARD,
+      },
+
+      {
+        title: "Profile",
+        icon: <PersonIcon />,
+        link: PROFILE,
+      },
+
+      {
+        title: "Discover Music",
+        icon: <LibraryMusicIcon />,
+        link: DISCOVER_MUSIC,
+      },
+
+      {
+        title: "Library",
+        icon: <LibraryMusicIcon />,
+        link: LIBRARY,
+      },
+
+      {
+        title: "History",
+        icon: <HistoryRoundedIcon />,
+        link: HISTORY,
+      },
+
+      {
+        title: "Playlists",
+        icon: <QueueMusicIcon />,
+        link: PLAYLISTS,
+      },
+
+      {
+        title: "Favorites",
+        icon: <FavoriteIcon />,
+        link: FAVORITES,
+      },
+
+      {
+        title: "Albums",
+        icon: <AlbumIcon />,
+        link: ALBUMS,
+      },
+
+      {
+        title: "Analytics",
+        icon: <AnalyticsIcon />,
+        link: ANALYTICS,
+      },
+    ],
+    Admin: [
+      {
+        title: "Dashboard",
+        icon: <HomeIcon />,
+        link: DASHBOARD,
+      },
+
+      {
+        title: "Profile",
+        icon: <PersonIcon />,
+        link: PROFILE,
+      },
+
+      {
+        title: "Users",
+        icon: <GroupIcon />,
+        link: USERS,
+      },
+
+      {
+        title: "Music",
+        icon: <LibraryMusicIcon />,
+        link: MUSIC,
+      },
+
+      {
+        title: "Reports",
+        icon: <ReportIcon />,
+        link: REPORTS,
+      },
+    ],
+
+    Moderator: [
+      {
+        title: "Dashboard",
+        icon: <HomeIcon />,
+        link: DASHBOARD,
+      },
+
+      {
+        title: "Profile",
+        icon: <PersonIcon />,
+        link: PROFILE,
+      },
+
+      {
+        title: "Reported Songs",
+        icon: <ReportIcon />,
+        link: REPORTED_SONGS,
+      },
+
+      {
+        title: "Artists",
+        icon: <GroupIcon />,
+        link: ARTISTS,
+      },
+    ],
+
+    "Super Admin": [
+      {
+        title: "Dashboard",
+        icon: <HomeIcon />,
+        link: DASHBOARD,
+      },
+
+      {
+        title: "Profile",
+        icon: <PersonIcon />,
+        link: PROFILE,
+      },
+
+      {
         title: "User Management",
         icon: <GroupIcon />,
-        link: USERS
-    },
+        link: USERS,
+      },
 
-    {
+      {
         title: "Admin Management",
         icon: <AdminPanelSettingsIcon />,
-        link: ADMINS
-    },
+        link: ADMINS,
+      },
 
-    {
+      {
         title: "Permissions",
         icon: <SecurityIcon />,
-        link: PERMISSIONS
-    }
+        link: PERMISSIONS,
+      },
+    ],
+  };
 
-]
-    };
+  return (
+    <Box
+      sx={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        bottom: 0,
 
+        width: {
+          xs: 72,
+          sm: 220,
+          lg: 250,
+        },
 
-    return (
+        flexShrink: 0,
+        bgcolor: "#0F172A",
+        borderRight: "1px solid rgba(255,255,255,.08)",
 
-        <div
-            style={{
-                width: "240px",
-                height: "100vh",
-                background: "#181818",
-                color: "white",
-                position: "fixed",
-                left: 0,
-                top: 0,
-                padding: "20px",
-                borderRight: "1px solid #2A2A2A"
-            }}
-        >
+        display: "flex",
+        flexDirection: "column",
 
-            <h2
-                style={{
-                    textAlign: "center",
-                    marginBottom: "30px",
-                    color: "#1DB954"
-                }}
+        px: {
+          xs: 1,
+          sm: 2,
+          lg: 3,
+        },
+
+        py: 2,
+
+        overflow: "hidden",
+      }}
+    >
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          gap: 1.5,
+          mb: 1,
+          overflow: "hidden",
+        }}
+      >
+        <GraphicEqRoundedIcon
+          sx={{
+            color: "#6366F1",
+            fontSize: 34,
+          }}
+        />
+
+        <Typography
+          fontWeight={700}
+          fontSize={24}
+          color="white"
+          sx={{ display: { xs: "none", sm: "block" } }}
+        ></Typography>
+      </Box>
+
+      <Typography
+        sx={{
+          color: "#94A3B8",
+          fontSize: 13,
+          mb: 3,
+          ml: 0.5,
+          display: { xs: "none", sm: "block" },
+        }}
+      >
+        {role}
+      </Typography>
+
+      <Divider
+        sx={{
+          borderColor: "rgba(255,255,255,.08)",
+          mb: 2,
+        }}
+      />
+
+      <List
+        sx={{
+          flex: 1,
+          overflowY: "auto",
+          pr: 1,
+          maxHeight: "calc(100vh - 160px)",
+
+          "&::-webkit-scrollbar": {
+            width: 6,
+          },
+
+          "&::-webkit-scrollbar-thumb": {
+            background: "#374151",
+            borderRadius: 10,
+          },
+        }}
+      >
+        {menus[role]?.map((item) => {
+          const active = location.pathname === item.link;
+
+          return (
+            <ListItemButton
+              key={item.title}
+              component={Link}
+              to={item.link}
+              sx={{
+                borderRadius: 3,
+                mb: 1,
+                color: active ? "#fff" : "#CBD5E1",
+
+                bgcolor: active ? "rgba(99,102,241,.18)" : "transparent",
+
+                borderLeft: active
+                  ? "4px solid #6366F1"
+                  : "4px solid transparent",
+
+                transition: "all .25s ease",
+
+                "&:hover": {
+                  bgcolor: "rgba(99,102,241,.12)",
+                  transform: "translateX(4px)",
+                  color: "#fff",
+                },
+              }}
             >
-                🎵 WAVE
-            </h2>
+              <ListItemIcon
+                sx={{
+                  color: "inherit",
+                  minWidth: { xs: 36, sm: 40 },
+                }}
+              >
+                {item.icon}
+              </ListItemIcon>
 
-            {menus[role]?.map((item, index) => (
+              <ListItemText
+                primary={item.title}
+                sx={{ display: { xs: "none", sm: "block" } }}
+              />
+            </ListItemButton>
+          );
+        })}
+      </List>
+      <Box
+        sx={{
+          mt: "auto",
+          pt: 2,
+        }}
+      >
+        <Divider
+          sx={{
+            borderColor: "rgba(255,255,255,.08)",
+            mb: 2,
+          }}
+        />
 
-                <Link
-                    key={index}
-                    to={item.link}
-                    style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "12px",
-                        color: "white",
-                        textDecoration: "none",
-                        padding: "12px 15px",
-                        borderRadius: "10px",
-                        marginBottom: "10px",
-                        transition: "0.3s"
-                    }}
-                    onMouseEnter={(e) => {
-                        e.currentTarget.style.background = "#1DB954";
-                    }}
-                    onMouseLeave={(e) => {
-                        e.currentTarget.style.background = "transparent";
-                    }}
-                >
-                    {item.icon}
-                    {item.title}
-                </Link>
-
-            ))}
-
-
-        </div>
-
-    );
-
+        <Typography align="center" color="#64748B" fontSize={12}>
+          © 2026 Wave
+        </Typography>
+      </Box>
+    </Box>
+  );
 }
 
 export default Sidebar;

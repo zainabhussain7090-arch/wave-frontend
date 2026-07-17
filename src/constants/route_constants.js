@@ -9,12 +9,17 @@ export const RESET_PASSWORD = "/reset-password";
 export const CHANGE_PASSWORD = "/change-password";
 
 // Listener
+export const BROWSE = "/browse";
 export const DISCOVER_MUSIC = "/discover-music";
 export const PLAYLISTS = "/playlists";
 export const FAVORITES = "/favorites";
-
+export const PLAYLIST_DETAILS = "/playlists/:id";
+export const LIBRARY = "/library";
+export const HISTORY = "/history";
 // Artist
-export const UPLOAD_MUSIC = "/upload-music";
+export const ARTIST_DETAILS = "/artists/:id";
+export const ALBUMS = "/albums";
+export const ALBUM_DETAILS = "/albums/:id";
 export const MY_SONGS = "/my-songs";
 export const ANALYTICS = "/analytics";
 

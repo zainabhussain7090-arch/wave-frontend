@@ -8,18 +8,18 @@ import {
     Grid,
     MenuItem
 } from "@mui/material";
-
+import { useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 
 function EditUserDialog({
-
     open,
     handleClose,
     user,
     handleSave
-
 }) {
-
+    const loggedInUser = useSelector(
+    (state) => state.auth.user
+);
     const [formData, setFormData] = useState({
 
         full_name: "",
@@ -128,18 +128,17 @@ function EditUserDialog({
                             onChange={handleChange}
                         >
 
-                            {localStorage.getItem("role") === "Super Admin" && (
-                                <MenuItem value={1}>
-                                    Super Admin
-                                </MenuItem>
-                            )}
+{loggedInUser?.role === "Super Admin" && (
+    <MenuItem value={1}>
+        Super Admin
+    </MenuItem>
+)}
 
-                            {localStorage.getItem("role") === "Super Admin" && (
-                                <MenuItem value={2}>
-                                    Admin
-                                </MenuItem>
-                            )}
-
+{loggedInUser?.role === "Super Admin" && (
+    <MenuItem value={2}>
+        Admin
+    </MenuItem>
+)}
                             <MenuItem value={3}>
                                 Moderator
                             </MenuItem>

@@ -16,10 +16,8 @@ export const login = async (loginData) => {
     const response = await api.post("/auth/login", loginData);
 
     // Save JWT Token
-    localStorage.setItem("token", response.data.token);
 
     // Save User Role
-    localStorage.setItem("role", response.data.role);
 
     return response.data;
 };

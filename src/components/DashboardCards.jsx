@@ -1,16 +1,15 @@
-import { Grid } from "@mui/material";
+import { Grid, Skeleton } from "@mui/material";
 import { useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import CardItem from "./CardItem";
 import { getDashboardStats } from "../services/userService";
 
-function DashboardCards({ cards }) {
+function DashboardCards({ cards = [] }) {
 
     const navigate = useNavigate();
 
     const [stats, setStats] = useState({
-
         totalUsers: 0,
         activeUsers: 0,
         inactiveUsers: 0,
@@ -18,19 +17,20 @@ function DashboardCards({ cards }) {
         admins: 0,
         moderators: 0,
         artists: 0,
-        listeners: 0
-
+        listeners: 0,
     });
 
+    const [loading, setLoading] = useState(false);
+
     useEffect(() => {
-
         fetchDashboardStats();
-
     }, []);
 
     const fetchDashboardStats = async () => {
 
         try {
+
+            setLoading(true);
 
             const response = await getDashboardStats();
 
@@ -40,88 +40,95 @@ function DashboardCards({ cards }) {
 
             console.error(error);
 
+        } finally {
+
+            setLoading(false);
+
         }
 
     };
 
-    const updatedCards = cards.map((card) => {
+    const statMap = {
+        "Total Users": stats.totalUsers,
+        "Active Users": stats.activeUsers,
+        "Inactive Users": stats.inactiveUsers,
+        "Suspended Users": stats.suspendedUsers,
+        "Admins": stats.admins,
+        "Moderators": stats.moderators,
+        "Artists": stats.artists,
+        "Listeners": stats.listeners,
+    };
 
-        switch (card.title) {
+    const updatedCards = useMemo(() => {
 
-            case "Total Users":
-                return {
-                    ...card,
-                    description: stats.totalUsers.toString()
-                };
+        return cards.map((card) => ({
 
-            case "Active Users":
-                return {
-                    ...card,
-                    description: stats.activeUsers.toString()
-                };
+            ...card,
 
-            case "Inactive Users":
-                return {
-                    ...card,
-                    description: stats.inactiveUsers.toString()
-                };
+            description:
+                statMap[card.title] !== undefined
+                    ? statMap[card.title].toString()
+                    : card.description,
 
-            case "Suspended Users":
-                return {
-                    ...card,
-                    description: stats.suspendedUsers.toString()
-                };
+        }));
 
-            case "Admins":
-                return {
-                    ...card,
-                    description: stats.admins.toString()
-                };
+    }, [cards, stats]);
 
-            case "Moderators":
-                return {
-                    ...card,
-                    description: stats.moderators.toString()
-                };
+    if (loading) {
 
-            case "Artists":
-                return {
-                    ...card,
-                    description: stats.artists.toString()
-                };
+        return (
 
-            case "Listeners":
-                return {
-                    ...card,
-                    description: stats.listeners.toString()
-                };
+<Grid
+    container
+    spacing={{ xs: 2, sm: 3 }}
+>
+                {[1, 2, 3].map((item) => (
 
-            default:
-                return card;
+                    <Grid
+                        item
+                        xs={12}
+                        sm={6}
+                        md={4}
+                        key={item}
+                    >
 
-        }
+                        <Skeleton
+                            variant="rounded"
+                            height={180}
+                        />
 
-    });
+                    </Grid>
+
+                ))}
+
+            </Grid>
+
+        );
+
+    }
 
     return (
 
-        <Grid container spacing={3} sx={{ mt: 1 }}>
-
-            {updatedCards.map((card, index) => (
+<Grid
+    container
+    spacing={3}
+    alignItems="stretch"
+>
+            {updatedCards.map((card) => (
 
                 <Grid
                     item
                     xs={12}
                     sm={6}
                     md={4}
-                    key={index}
+                    key={card.title}
                 >
 
                     <CardItem
-    title={card.title}
-    description={card.description}
-    onClick={() => navigate(card.path)}
-/>
+                        title={card.title}
+                        description={card.description}
+                        onClick={() => navigate(card.path)}
+                    />
 
                 </Grid>
 

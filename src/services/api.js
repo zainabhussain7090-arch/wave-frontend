@@ -1,4 +1,5 @@
 import axios from "axios";
+import { store } from "../redux/store";
 
 const api = axios.create({
     baseURL: "http://localhost:5000/api",
@@ -7,10 +8,9 @@ const api = axios.create({
     },
 });
 
-// Attach JWT Token Automatically
 api.interceptors.request.use((config) => {
 
-    const token = localStorage.getItem("token");
+    const token = store.getState().auth.accessToken;
 
     if (token) {
         config.headers.Authorization = `Bearer ${token}`;

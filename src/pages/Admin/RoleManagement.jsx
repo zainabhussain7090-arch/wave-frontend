@@ -12,8 +12,11 @@ import {
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import VisibilityIcon from "@mui/icons-material/Visibility";
+import { useSelector } from "react-redux";
 function RoleManagement() {
-
+const loggedInUser = useSelector(
+    (state) => state.auth.user
+);
 const roles = [
 
     {
@@ -51,8 +54,9 @@ const [selectedRole, setSelectedRole] = useState(null);
 const [open, setOpen] = useState(false);
 const handleEdit = (role) => {
 
-    const currentRole = localStorage.getItem("role");
-
+const currentRole = useSelector(
+    (state) => state.auth.user?.role
+);
     if (
         currentRole === "Admin" &&
         (
@@ -123,11 +127,11 @@ const handleDelete = (role) => {
                                     <IconButton
     color="warning"
     disabled={
-        localStorage.getItem("role") === "Admin" &&
-        (
-            role.role_name === "Super Admin" ||
-            role.role_name === "Admin"
-        )
+loggedInUser?.role === "Admin" &&
+(
+    role.role_name === "Super Admin" ||
+    role.role_name === "Admin"
+)
     }
     onClick={() => handleEdit(role)}
 >

@@ -1,133 +1,109 @@
 import {
-    Avatar,
-    Box,
-    Typography,
-    IconButton,
-    Tooltip
+  Avatar,
+  Box,
+  Chip,
+  IconButton,
+  Tooltip,
+  Typography,
 } from "@mui/material";
 
-import LogoutIcon from "@mui/icons-material/Logout";
-import MusicNoteIcon from "@mui/icons-material/MusicNote";
+import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded";
 
 import { useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+
+import { logoutSuccess } from "../redux/slices/authSlice";
+import { logout } from "../services/authService";
 
 function Header() {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
 
-    const navigate = useNavigate();
+  const user = useSelector((state) => state.auth.user);
 
-    const role = localStorage.getItem("role");
-    const name = localStorage.getItem("full_name") || "User";
+  const name = user?.full_name || "User";
+  const role = user?.role || "";
 
-    const logout = () => {
+  const handleLogout = async () => {
+    try {
+      await logout(user?.email);
+    } catch (e) {
+      console.error(e);
+    }
 
-        localStorage.clear();
+    dispatch(logoutSuccess());
+    navigate("/login");
+  };
 
-        navigate("/login");
-
-    };
-
-    return (
-
+  return (
+    <Box
+      sx={{
+        height: 72,
+        borderBottom: (theme) => `1px solid ${theme.palette.divider}`,
+        bgcolor: "background.default",
+      }}
+    >
+      <Box
+        sx={{
+          height: "100%",
+          maxWidth: 1400,
+          mx: "auto",
+          px: { xs: 2, sm: 3, md: 4 },
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "flex-end",
+        }}
+      >
         <Box
-            sx={{
-                background: "#1DB954",
-                px: 4,
-                py: 2,
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                boxShadow: 3
-            }}
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: 2,
+          }}
         >
+          <Chip label={role} color="primary" variant="outlined" size="small" />
 
-            <Box
-                sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 2
-                }}
+          <Box sx={{ textAlign: "right" }}>
+            <Typography fontWeight={700} fontSize={15}>
+              {name}
+            </Typography>
+
+            <Typography variant="caption" color="text.secondary">
+              Welcome back
+            </Typography>
+          </Box>
+
+          <Avatar
+            sx={{
+              bgcolor: "primary.main",
+              width: 42,
+              height: 42,
+              fontWeight: 700,
+            }}
+          >
+            {name.charAt(0).toUpperCase()}
+          </Avatar>
+
+          <Tooltip title="Logout">
+            <IconButton
+              onClick={handleLogout}
+              sx={{
+                bgcolor: "error.main",
+                color: "#fff",
+                width: 42,
+                height: 42,
+                "&:hover": {
+                  bgcolor: "error.dark",
+                },
+              }}
             >
-
-                <MusicNoteIcon
-                    sx={{
-                        color: "#7C3AED",
-                        fontSize: 35
-                    }}
-                />
-
-                <Box>
-
-                    <Typography
-                        variant="h5"
-                        fontWeight="bold"
-                        color="white"
-                    >
-                        Welcome Back 👋
-                    </Typography>
-
-                    <Typography
-                        variant="body2"
-                        color="white"
-                        sx={{
-                            opacity: 0.9
-                        }}
-                    >
-                        {name} • {role}
-                    </Typography>
-
-                </Box>
-
-            </Box>
-
-            <Box
-                sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 2
-                }}
-            >
-
-                <Avatar
-                    sx={{
-                        width: 42,
-                        height: 42,
-                        bgcolor: "#ffffff",
-                        color: "#1DB954",
-                        fontWeight: "bold"
-                    }}
-                >
-                    {name.charAt(0).toUpperCase()}
-                </Avatar>
-
-                <Tooltip title="Logout">
-
-                    <IconButton
-                        onClick={logout}
-                        sx={{
-                            color: "white",
-                            backgroundColor: "rgba(255,255,255,0.15)",
-
-                            "&:hover": {
-
-                                backgroundColor: "#ef4444"
-
-                            }
-
-                        }}
-                    >
-
-                        <LogoutIcon />
-
-                    </IconButton>
-
-                </Tooltip>
-
-            </Box>
-
+              <LogoutRoundedIcon fontSize="small" />
+            </IconButton>
+          </Tooltip>
         </Box>
-
-    );
-
+      </Box>
+    </Box>
+  );
 }
 
 export default Header;

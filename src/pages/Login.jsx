@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { loginSuccess } from "../redux/slices/authSlice";
 import { login } from "../services/authService";
 import { DASHBOARD, FORGOT_PASSWORD, REGISTER } from "../constants/route_constants";
 function Login() {
 
     const navigate = useNavigate();
-
+const dispatch = useDispatch();
     const [formData, setFormData] = useState({
         email: "",
         password: ""
@@ -17,52 +19,41 @@ function Login() {
             [e.target.name]: e.target.value
         });
     };
+const handleSubmit = async (e) => {
 
-    const handleSubmit = async (e) => {
+    e.preventDefault();
 
-        e.preventDefault();
+    try {
 
-        try {
+        const response = await login(formData);
 
-const response = await login(formData);
+        dispatch(loginSuccess(response));
+        console.log("Login Response:", response);
 
-console.log(response);
+        if (response.must_change_password) {
 
-localStorage.setItem("userId", response.id);
-localStorage.setItem("email", response.email);
-localStorage.setItem("token", response.token);
-localStorage.setItem("role", response.role);
+            navigate("/change-password");
 
-if (response.must_change_password) {
-
-    navigate("/change-password");
-
-} else {
-
-    navigate("/dashboard");
-
-}
-        } catch (error) {
-
-            alert(
-                error.response?.data?.message ||
-                "Invalid email or password."
-            );
-
+        } else {
+            navigate("/dashboard");
         }
 
-    };
+    } catch (error) {
 
+        console.error("Login error:", error);
+
+        alert(
+            error.response?.data?.message ||
+            "An error occurred during login. Please try again."
+        );
+    }
+};
     return (
 
         <div className="container">
-
             <div className="card">
-
                 <h1>🎵 WAVE</h1>
-
                 <h2>Welcome Back</h2>
-
                 <p
                     style={{
                         marginBottom: "25px",

@@ -5,18 +5,21 @@ import {
     updateProfile,
     deactivateAccount
 } from "../services/userService";
+import { useDispatch, useSelector } from "react-redux";
+import { updateUser } from "../redux/slices/authSlice";
 function Profile() {
 
     const navigate = useNavigate();
+const dispatch = useDispatch();
 
-    const [profile, setProfile] = useState({
-        full_name: "",
-        email: "",
-        role: "",
-        address: "",
-        profile_picture: ""
-    });
-
+const loggedInUser = useSelector((state) => state.auth.user);
+const [profile, setProfile] = useState(loggedInUser || {
+    full_name: "",
+    email: "",
+    role: "",
+    address: "",
+    profile_picture: ""
+});
     useEffect(() => {
 
         const fetchProfile = async () => {
@@ -24,9 +27,7 @@ function Profile() {
             try {
 const response = await getProfile();
 
-console.log("Profile API Response:", response);
-
-console.log("Profile Data:", response.data);
+dispatch(updateUser(response.data));
 
 setProfile(response.data);
             } catch (error) {
@@ -40,7 +41,11 @@ setProfile(response.data);
         fetchProfile();
 
     }, []);
-
+useEffect(() => {
+    if (loggedInUser) {
+        setProfile(loggedInUser);
+    }
+}, [loggedInUser]);
     const handleChange = (e) => {
 
         setProfile({
@@ -51,18 +56,17 @@ setProfile(response.data);
     };
 
     const handleSave = async () => {
-
         try {
+const response = await updateProfile({
+    full_name: profile.full_name,
+    email: profile.email,
+    address: profile.address,
+    profile_picture: profile.profile_picture
+});
 
-            const response = await updateProfile({
-                full_name: profile.full_name,
-                email: profile.email,
-                address: profile.address,
-                profile_picture: profile.profile_picture
-            });
+dispatch(updateUser(response.data.data));
 
-            alert(response.message);
-
+alert("Profile updated successfully!");
         } catch (error) {
 
             alert(
@@ -123,12 +127,13 @@ const goBack = () => {
 
             <div
                 style={{
-                    width: "500px",
-                    background: "#181818",
-                    borderRadius: "18px",
+width: "650px",
+maxWidth: "100%",
+background: "#1F2937",
+borderRadius: "24px",
                     padding: "35px",
                     color: "white",
-                    boxShadow: "0 10px 25px rgba(0,0,0,0.4)"
+boxShadow: "0 20px 45px rgba(0,0,0,.35)"
                 }}
             >
 
@@ -156,8 +161,8 @@ const goBack = () => {
                         }
                         alt="Profile"
                         style={{
-                            width: "150px",
-                            height: "150px",
+                            width: "170px",
+                            height: "170px",
                             borderRadius: "50%",
                             objectFit: "cover",
                             border: "4px solid #1DB954"
@@ -243,7 +248,7 @@ const inputStyle = {
     padding: "12px",
     marginTop: "8px",
     marginBottom: "18px",
-    borderRadius: "8px",
+    borderRadius: "12px",
     border: "none",
     background: "#282828",
     color: "white",
@@ -262,7 +267,7 @@ const saveButton = {
     background: "#1DB954",
     color: "white",
     border: "none",
-    borderRadius: "30px",
+    borderRadius: "12px",
     fontSize: "16px",
     fontWeight: "bold",
     cursor: "pointer",
