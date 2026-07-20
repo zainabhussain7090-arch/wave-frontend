@@ -1,220 +1,160 @@
 import {
+  Avatar,
   Box,
+  Button,
   Card,
   CardContent,
-  Container,
-  Grid,
+  Stack,
   Typography,
-  Button,
-  Avatar
 } from "@mui/material";
-
 import HeadphonesIcon from "@mui/icons-material/Headphones";
 import MicIcon from "@mui/icons-material/Mic";
-
 import { useNavigate } from "react-router-dom";
+
+import AuthLayout from "../../components/auth/AuthLayout";
+import AuthCard from "../../components/auth/AuthCard";
+import { authLinkSx, roleCardSx } from "../../components/auth/authStyles";
+import { LOGIN, REGISTER } from "../../constants/route_constants";
+import { colors } from "../../theme/colors";
+
+const roles = [
+  {
+    key: "listener",
+    title: "Listener",
+    description: "Enjoy millions of songs, create playlists, and discover new artists.",
+    icon: HeadphonesIcon,
+    path: "/register/listener",
+    accent: "linear-gradient(135deg, #8B5CF6, #6366F1)",
+  },
+  {
+    key: "artist",
+    title: "Artist",
+    description: "Share your music, connect with listeners, and grow your audience.",
+    icon: MicIcon,
+    path: "/register/artist",
+    accent: "linear-gradient(135deg, #EC4899, #F97316)",
+  },
+];
 
 function RoleSelection() {
   const navigate = useNavigate();
 
   return (
-    <Box
-      sx={{
-        minHeight: "100vh",
-        backgroundColor: "#0D0D0D",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center"
-      }}
-    >
-      <Container maxWidth="md">
-        {/* Logo */}
-        <Typography
-          variant="h4"
-          align="center"
-          sx={{
-            color: "#fff",
-            fontWeight: 700,
-            letterSpacing: 4
-          }}
-        >
-          🎵 WAVE
-        </Typography>
-
-        {/* Subtitle */}
-        <Typography
-          align="center"
-          sx={{
-            color: "#9E9E9E",
-            mt: 1,
-            mb: 5,
-            fontSize: 17
-          }}
-        >
-          Select your role to get started
-        </Typography>
-
-        <Grid container spacing={3}>
-          {/* Listener */}
-          <Grid item xs={12} md={6}>
-            <Card
-              onClick={() => navigate("/register/listener")}
-              sx={{
-                background: "#181818",
-                color: "#fff",
-                borderRadius: "24px",
-                cursor: "pointer",
-                height: "100%",
-                transition: "0.3s",
-                border: "1px solid #2B2B2B",
-                "&:hover": {
-                  transform: "translateY(-8px) scale(1.02)",
-                  border: "1px solid #1DB954",
-                  background: "#1E1E1E",
-                  boxShadow: "0 20px 40px rgba(29,185,84,.25)"
-                }
-              }}
-            >
-              <CardContent
-                sx={{
-                  textAlign: "center",
-                  py: 4,
-                  px: 3
-                }}
-              >
-                <Avatar
-                  sx={{
-                    width: 70,
-                    height: 70,
-                    bgcolor: "#fff",
-                    mx: "auto"
-                  }}
-                >
-                  <HeadphonesIcon
-                    sx={{
-                      color: "#1DB954",
-                      fontSize: 38
-                    }}
-                  />
-                </Avatar>
-
-                <Typography
-                  variant="h5"
-                  fontWeight="bold"
-                  mt={2}
-                >
-                  Listener
-                </Typography>
-
-                <Typography
-                  sx={{
-                    color: "#B3B3B3",
-                    mt: 2,
-                    minHeight: 60
-                  }}
-                >
-                  Enjoy millions of songs,
-                  create playlists and
-                  discover new artists.
-                </Typography>
-              </CardContent>
-            </Card>
-          </Grid>
-
-          {/* Artist */}
-          <Grid item xs={12} md={6}>
-            <Card
-              onClick={() => navigate("/register/artist")}
-              sx={{
-                background: "#181818",
-                color: "#fff",
-                borderRadius: "24px",
-                cursor: "pointer",
-                height: "100%",
-                transition: "0.3s",
-                border: "1px solid #2B2B2B",
-                "&:hover": {
-                  transform: "translateY(-8px) scale(1.02)",
-                  border: "1px solid #1DB954",
-                  background: "#1E1E1E",
-                  boxShadow: "0 20px 40px rgba(29,185,84,.25)"
-                }
-              }}
-            >
-              <CardContent
-                sx={{
-                  textAlign: "center",
-                  py: 4,
-                  px: 3
-                }}
-              >
-                <Avatar
-                  sx={{
-                    width: 70,
-                    height: 70,
-                    bgcolor: "#fff",
-                    mx: "auto"
-                  }}
-                >
-                  <MicIcon
-                    sx={{
-                      color: "#1DB954",
-                      fontSize: 38
-                    }}
-                  />
-                </Avatar>
-
-                <Typography
-                  variant="h5"
-                  fontWeight="bold"
-                  mt={2}
-                >
-                  Artist
-                </Typography>
-
-                <Typography
-                  sx={{
-                    color: "#B3B3B3",
-                    mt: 2,
-                    minHeight: 60
-                  }}
-                >
-                  Share your music,
-                  connect with listeners
-                  and grow your audience.
-                </Typography>
-              </CardContent>
-            </Card>
-          </Grid>
-        </Grid>
-
-        {/* Login */}
+    <AuthLayout maxWidth={720}>
+      <AuthCard
+        title="Get started with WAVE"
+        subtitle="Choose how you want to use the platform."
+        backTo={LOGIN}
+        backLabel="Back to sign in"
+      >
         <Box
           sx={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            mt: 5
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
+            gap: { xs: 2, sm: 2.5 },
           }}
         >
-          <Typography sx={{ color: "#8A8A8A" }}>
+          {roles.map((role) => {
+            const Icon = role.icon;
+
+            return (
+              <Card
+                key={role.key}
+                elevation={0}
+                onClick={() => navigate(role.path)}
+                sx={roleCardSx}
+              >
+                <CardContent
+                  sx={{
+                    textAlign: "center",
+                    px: { xs: 2.5, sm: 3 },
+                    py: { xs: 3, sm: 3.5 },
+                  }}
+                >
+                  <Avatar
+                    sx={{
+                      width: { xs: 60, sm: 68 },
+                      height: { xs: 60, sm: 68 },
+                      mx: "auto",
+                      background: role.accent,
+                      boxShadow: "0 10px 24px rgba(0, 0, 0, 0.25)",
+                    }}
+                  >
+                    <Icon sx={{ fontSize: { xs: 30, sm: 34 }, color: "#fff" }} />
+                  </Avatar>
+
+                  <Typography
+                    variant="h6"
+                    sx={{
+                      color: colors.text.primary,
+                      fontWeight: 700,
+                      mt: 2,
+                    }}
+                  >
+                    {role.title}
+                  </Typography>
+
+                  <Typography
+                    sx={{
+                      color: colors.text.muted,
+                      mt: 1.25,
+                      fontSize: { xs: "0.875rem", sm: "0.925rem" },
+                      lineHeight: 1.6,
+                      minHeight: { xs: "auto", sm: 72 },
+                    }}
+                  >
+                    {role.description}
+                  </Typography>
+
+                  <Button
+                    fullWidth
+                    sx={{
+                      mt: 2.5,
+                      py: 1.1,
+                      borderRadius: "10px",
+                      textTransform: "none",
+                      fontWeight: 700,
+                      color: colors.text.primary,
+                      border: `1px solid ${colors.border}`,
+                      background: "rgba(255, 255, 255, 0.03)",
+                      "&:hover": {
+                        borderColor: colors.primary.main,
+                        background: "rgba(139, 92, 246, 0.12)",
+                      },
+                    }}
+                  >
+                    Continue as {role.title}
+                  </Button>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </Box>
+
+        <Stack
+          direction={{ xs: "column", sm: "row" }}
+          spacing={0.5}
+          alignItems="center"
+          justifyContent="center"
+          sx={{ mt: { xs: 3, sm: 4 } }}
+        >
+          <Typography sx={{ color: colors.text.muted, fontSize: "0.9rem" }}>
             Already have an account?
           </Typography>
-
           <Button
-            onClick={() => navigate("/login")}
+            onClick={() => navigate(LOGIN)}
             sx={{
-              ml: 1,
-              color: "#1DB954",
-              textTransform: "none",
-              fontWeight: "bold"
+              ...authLinkSx,
+              minWidth: "auto",
+              p: { xs: 0.5, sm: "6px 8px" },
+              fontSize: "0.9rem",
             }}
           >
-            Sign In
+            Sign in
           </Button>
-        </Box>
-      </Container>
-    </Box>
+        </Stack>
+      </AuthCard>
+    </AuthLayout>
   );
 }
 
